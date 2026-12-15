@@ -114,6 +114,7 @@ html:has(body.ai-chat-page) {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     /* Padding matches the fade height so the first/last bubble can scroll
@@ -352,7 +353,7 @@ html:has(body.ai-chat-page) {
     display: flex;
     flex-direction: column;
     gap: 0;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-control-border);
     border-radius: 1.6rem;
     padding: 1rem 0.8rem 0.8rem 1.6rem;
     background-color: var(--background-color);
@@ -361,7 +362,16 @@ html:has(body.ai-chat-page) {
 }
 
 .ai-chat-page .ai-chat-input-wrap:focus-within {
-    border-color: var(--ghost-accent-color);
+    border-color: var(--color-primary-text);
+}
+
+.ai-chat-page .ai-chat-input-wrap.is-keyboard-focus:focus-within {
+    outline: 2px solid var(--color-primary-text);
+    outline-offset: 2px;
+}
+
+body.ai-chat-page textarea.ai-chat-input:focus-visible {
+    outline: 0;
 }
 
 /* Row 1 — expanding textarea */
@@ -412,7 +422,6 @@ button.ai-chat-model-display {
     border: none;
     cursor: pointer;
     font-family: inherit;
-    outline: none;
 }
 
 /* The visual representation of the dropdown trigger */
@@ -443,6 +452,9 @@ button.ai-chat-model-display {
     }
     .ai-chat-page .ai-chat-model-wrap:hover .ai-chat-model-display {
         background-color: rgba(150, 150, 150, 0.18) !important;
+    }
+    .ai-chat-page .ai-chat-model-wrap:active .ai-chat-model-display {
+        background-color: rgba(150, 150, 150, 0.28) !important;
     }
 }
 
@@ -539,6 +551,20 @@ html.dark-mode .ai-chat-page .ai-chat-model-menu {
     .ai-chat-page .ai-chat-model-menu li:hover {
         background-color: rgba(150, 150, 150, 0.18) !important;
     }
+    .ai-chat-page .ai-chat-model-menu li:active {
+        background-color: rgba(150, 150, 150, 0.28) !important;
+    }
+}
+
+.ai-chat-page .ai-chat-model-menu li:focus-visible {
+    outline: 2px solid var(--color-primary-text);
+    outline-offset: -2px;
+    background-color: rgba(150, 150, 150, 0.18);
+}
+
+.ai-chat-page .ai-chat-model-menu li[aria-selected="true"],
+.ai-chat-page .ai-chat-model-menu li.is-active {
+    background-color: rgba(150, 150, 150, 0.14);
 }
 
 .ai-chat-page .ai-chat-model-check {
@@ -556,15 +582,19 @@ html.dark-mode .ai-chat-page .ai-chat-model-menu {
 
 /* Rate-limit warning icon (sits between name and chevron) */
 .ai-chat-page .ai-chat-model-warn {
-    display: none; 
+    display: none;
     align-items: center;
-    color: #e57c2a;
+    color: #b84a00;
     width: 1.6rem;
     height: 1.6rem;
     flex-shrink: 0;
     cursor: default;
     position: relative;
     z-index: 3; /* Ensure tooltip sits above the native select if hovered */
+}
+
+html.has-light-text .ai-chat-page .ai-chat-model-warn {
+    color: #f59e0b;
 }
 
 .ai-chat-page .ai-chat-model-warn.is-visible {
@@ -592,14 +622,20 @@ html.dark-mode .ai-chat-page .ai-chat-model-menu {
 /* Context window usage ring */
 .ai-chat-page .ai-chat-ctx-ring {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
     width: 2.8rem;
     height: 2.8rem;
-    cursor: default;
+    cursor: pointer;
     flex-shrink: 0;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
-    outline: none; /* For touchscreen focus/tap */
 }
 
 /* Tooltip pseudo-element */
@@ -639,8 +675,8 @@ html.dark-mode .ai-chat-page .ai-chat-ctx-ring::after {
 }
 
 .ai-chat-page .ai-chat-ctx-ring:hover::after,
-.ai-chat-page .ai-chat-ctx-ring:focus::after,
-.ai-chat-page .ai-chat-ctx-ring:active::after {
+.ai-chat-page .ai-chat-ctx-ring:focus-visible::after,
+.ai-chat-page .ai-chat-ctx-ring.is-tooltip-open::after {
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(0);
@@ -654,8 +690,8 @@ html.dark-mode .ai-chat-page .ai-chat-ctx-ring::after {
     }
     
     .ai-chat-page .ai-chat-ctx-ring:hover::after,
-    .ai-chat-page .ai-chat-ctx-ring:focus::after,
-    .ai-chat-page .ai-chat-ctx-ring:active::after {
+    .ai-chat-page .ai-chat-ctx-ring:focus-visible::after,
+    .ai-chat-page .ai-chat-ctx-ring.is-tooltip-open::after {
         transform: translateY(0);
     }
 }
@@ -673,12 +709,12 @@ html.dark-mode .ai-chat-page .ai-chat-ctx-ring::after {
 
 /* Track ring: faint, theme-colored */
 .ai-chat-page .ai-chat-ctx-ring .ctx-track {
-    color: var(--color-border);
+    color: var(--color-control-border);
 }
 
-/* Fill arc: uses accent color, transitions as percentage grows */
+/* Fill arc: uses accent color (contrast-adjusted in dark mode), transitions as percentage grows */
 .ai-chat-page .ai-chat-ctx-ring .ctx-fill {
-    color: var(--ghost-accent-color);
+    color: var(--accessible-accent-color, var(--ghost-accent-color));
     transition: stroke-dashoffset 0.6s ease, color 0.3s ease;
 }
 

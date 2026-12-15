@@ -37,10 +37,29 @@
         return (e.ctrlKey || e.metaKey) && !e.altKey && e.key && e.key.toLowerCase() === 'k';
     }
 
+    function animateSearchTrigger(trigger) {
+        if (!trigger) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        trigger.classList.remove('is-search-clicked');
+        void trigger.offsetWidth;
+        trigger.classList.add('is-search-clicked');
+        clearTimeout(trigger._searchAnimTimer);
+        trigger._searchAnimTimer = setTimeout(function () {
+            trigger.classList.remove('is-search-clicked');
+        }, 300);
+    }
+
     function openSearch() {
         var trigger = document.querySelector('[data-ghost-search]');
         if (trigger) trigger.click();
     }
+
+    document.addEventListener('click', function (e) {
+        var trigger = e.target.closest && e.target.closest('.js-search-toggle');
+        if (trigger) {
+            animateSearchTrigger(trigger);
+        }
+    }, true);
 
     function closeSearch() {
         var iframe = getSearchIframe();

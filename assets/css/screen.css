@@ -11,6 +11,7 @@
     --color-secondary-text-light: rgba(255, 255, 255, 0.64);
     --color-secondary-text: var(--color-secondary-text-dark);
     --color-border: rgba(0, 0, 0, 0.08);
+    --color-control-border: rgba(0, 0, 0, 0.44);
     --color-utility-gray: rgba(151, 163, 175, 0.14);
     --gap: clamp(24px, 1.7032rem + 1.9355vw, 48px);
     --head-nav-gap: 32px;
@@ -26,11 +27,149 @@
     --color-darker-gray: #fff;
     --color-secondary-text: var(--color-secondary-text-light);
     --color-border: rgba(255, 255, 255, 0.2);
+    --color-control-border: rgba(255, 255, 255, 0.45);
+}
+
+/* Accessibility utilities & focus discipline
+/* ---------------------------------------------------------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: fixed;
+    top: -100%;
+    left: 1.6rem;
+    z-index: 5000000;
+    padding: 1rem 1.6rem;
+    border-radius: 0.6rem;
+    background-color: var(--background-color, #fefefa);
+    color: var(--color-primary-text);
+    border: 2px solid var(--color-primary-text);
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.skip-link:focus-visible {
+    top: 1.6rem;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:is(a, button, input, textarea, select, summary, [tabindex]):focus-visible,
+.gh-icon-btn:focus-visible,
+.gh-text-btn:focus-visible,
+.cover-arrow:focus-visible,
+.pswp__button:focus-visible,
+.pswp__button:active:focus-visible {
+    outline: 2px solid var(--color-primary-text);
+    outline-offset: 2px;
+}
+
+:is(.is-head-transparent, .has-background-about):not(.is-light-bg) :is(a, button):focus-visible,
+:is(.is-head-transparent, .has-background-about):not(.is-light-bg) .cover-arrow:focus-visible {
+    outline-color: #fff;
+}
+
+main[id]:focus {
+    outline: none;
+}
+
+.gh-content [id],
+main[id] {
+    scroll-margin-top: 8rem;
 }
 
 body {
     background-color: var(--background-color);
     transition: background-color var(--transition-duration) ease;
+}
+
+/* Synchronize foreground colors and borders with body's background transition
+   only while actively toggling light/dark mode so rest hover/tap rules stay crisp. */
+html.is-theme-transitioning body,
+html.is-theme-transitioning :is(
+    .gh-head,
+    .gh-head-logo,
+    .gh-head-menu,
+    .gh-head-menu a,
+    .gh-foot,
+    .gh-foot-menu a,
+    .gh-main,
+    .gh-content,
+    .gh-content h1,
+    .gh-content h2,
+    .gh-content h3,
+    .gh-content h4,
+    .gh-content h5,
+    .gh-content h6,
+    .gh-content p,
+    .gh-content a,
+    .gh-content li,
+    .gh-content blockquote,
+    .gh-content code,
+    .gh-content hr,
+    .gh-article-title,
+    .gh-article-excerpt,
+    .gh-article-date,
+    .gh-author-name-list a,
+    .gh-author-meta,
+    .gh-card-title,
+    .gh-card-excerpt,
+    .gh-card-meta,
+    .gh-card-access,
+    .gh-card-featured,
+    .gh-dropdown,
+    .gh-dropdown li a,
+    .gh-button-share,
+    .gh-navigation-link,
+    .gh-article-tag,
+    .gh-toc-heading,
+    a.toc-link,
+    .kg-btn,
+    .ai-chat-greeting,
+    .ai-chat-disclaimer,
+    .ai-chat-bubble,
+    .ai-chat-input-wrap,
+    .ai-chat-input,
+    .ai-chat-model-display,
+    .ai-chat-model-menu,
+    .ai-chat-model-menu li,
+    .ai-chat-model-warn
+) {
+    transition:
+        background-color var(--transition-duration) ease,
+        color var(--transition-duration) ease,
+        border-color var(--transition-duration) ease;
+}
+
+@keyframes themeIconEnter {
+    from {
+        opacity: 0.35;
+        transform: scale(0.84) rotate(-14deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+html.is-theme-transitioning .js-theme-toggle svg {
+    animation: themeIconEnter 0.25s ease-out;
 }
 
 .gh-main {
@@ -68,20 +207,26 @@ hr {
     grid-column: 4 / span 6;
 }
 
-/* Page template: When TOC active on DESKTOP, expand title+excerpt to fill the TOC-adjacent space */
+/* Page template: When TOC active on DESKTOP with a cover image, expand title+excerpt to fill the full header width */
 @media (min-width: 992px) {
-    body.page-template:not(.no-toc) .gh-article-header :is(.gh-article-title, .gh-article-excerpt) {
+    body.page-template:not(.no-toc) .gh-article:not(.no-image) .gh-article-header :is(.gh-article-title, .gh-article-excerpt) {
         grid-column: 1 / span 12;
     }
 }
 
-/* Page template: When no TOC, explicitly center title+excerpt in the 12-col header grid, ONLY if no cover image */
-body.page-template.no-toc .no-image .gh-article-header :is(.gh-article-title, .gh-article-excerpt) {
+/* Page template: Match content width for title+excerpt whenever there is no cover image */
+body.page-template .no-image .gh-article-header :is(.gh-article-title, .gh-article-excerpt) {
     grid-column: 4 / span 6;
 }
 
 .gh-canvas>.kg-width-wide {
     grid-column: 4 / span 9;
+}
+
+@media (min-width: 992px) {
+    body:not(.no-toc) .gh-canvas>.kg-width-wide {
+        grid-column: 4 / span 6;
+    }
 }
 
 .gh-canvas>.kg-width-full,
@@ -95,6 +240,13 @@ body.page-template.no-toc .no-image .gh-article-header :is(.gh-article-title, .g
 .page {
     margin-top: var(--header-spacing, 80px);
     margin-bottom: var(--header-spacing, 80px);
+}
+
+/* When a page hides its header (title/excerpt/feature image), avoid stacking
+   shared-theme first-child spacing on top of .page's top margin. */
+.page-template .gh-article:not(:has(> .gh-article-header)) > .gh-content,
+.page-template .gh-article:not(:has(> .gh-article-header)) > .gh-content > *:first-child:not(.kg-width-full) {
+    margin-top: 0 !important;
 }
 
 @media (max-width: 991px) {
@@ -225,30 +377,31 @@ body.page-template.no-toc .no-image .gh-article-header :is(.gh-article-title, .g
 
     /* Base acrylic menu background (follows dark mode) */
     .is-head-open #gh-head {
-        background-color: rgba(255, 255, 255, 0.3) !important;
+        background-color: rgba(255, 255, 255, 0.88) !important;
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
+        overscroll-behavior: contain;
     }
 
     html.is-dark-mode .is-head-open #gh-head {
-        background-color: rgba(0, 0, 0, 0.4) !important;
+        background-color: rgba(0, 0, 0, 0.88) !important;
     }
 
     @media (prefers-color-scheme: dark) {
         html:not(.is-light-mode) .is-head-open #gh-head {
-            background-color: rgba(0, 0, 0, 0.4) !important;
+            background-color: rgba(0, 0, 0, 0.88) !important;
         }
     }
 
     /* Override based on cover image brightness when header is transparent (home page) */
     .is-head-transparent.is-head-open #gh-head,
     html.is-dark-mode .is-head-transparent.is-head-open #gh-head {
-        background-color: rgba(0, 0, 0, 0.4) !important;
+        background-color: rgba(0, 0, 0, 0.88) !important;
     }
 
     .is-head-transparent.is-light-bg.is-head-open #gh-head,
     html.is-dark-mode .is-head-transparent.is-light-bg.is-head-open #gh-head {
-        background-color: rgba(255, 255, 255, 0.3) !important;
+        background-color: rgba(255, 255, 255, 0.88) !important;
     }
 
     /* Hide unused actions container on mobile */
@@ -397,6 +550,9 @@ html.dark-mode .gh-dropdown {
     .gh-dropdown li a:hover {
         background-color: rgba(150, 150, 150, 0.18) !important;
     }
+    .gh-dropdown li a:active {
+        background-color: rgba(150, 150, 150, 0.28) !important;
+    }
 }
 
 /* Navigation Dropdown Toggle Button
@@ -458,6 +614,31 @@ html.dark-mode .gh-dropdown {
 .gh-icon-btn svg {
     opacity: 1;
     transition: none !important;
+}
+
+.js-search-toggle svg {
+    transform-origin: center;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.js-search-toggle:active svg {
+    transform: scale(0.86);
+}
+
+@keyframes searchClickPop {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    40% {
+        transform: scale(0.84) rotate(-8deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.js-search-toggle.is-search-clicked svg {
+    animation: searchClickPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gh-burger::before,
@@ -537,53 +718,47 @@ html.dark-mode .gh-dropdown {
     }
 }
 
-/* Replace with subtle gray fade for touch/coarse-pointer devices only.
-   Scoped to pointer:coarse so desktop mouse clicks are unaffected and
-   drag-and-release does not get stuck on active state. */
-@media (pointer: coarse) {
+/* Subtle gray click/tap overlay across both touch and mouse interactions. */
+a,
+button {
+    transition: background-color 0.15s ease;
+}
 
-    a,
-    button {
-        transition: background-color 0.15s ease;
-    }
+a:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):active,
+button:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):not(.ai-chat-send):not(.ai-chat-ctx-ring):active {
+    background-color: rgba(150, 150, 150, 0.18);
+}
 
-    a:active,
-    button:active {
-        background-color: rgba(150, 150, 150, 0.18);
-    }
+/* Exclude inline links within post/page body content */
+.gh-content p a:active,
+.gh-content li a:active,
+.gh-content blockquote a:active,
+.gh-content figcaption a:active {
+    background-color: transparent;
+}
 
-    /* Exclude inline links within post/page body content */
-    .gh-content p a:active,
-    .gh-content li a:active,
-    .gh-content blockquote a:active,
-    .gh-content figcaption a:active {
-        background-color: transparent;
-    }
+.gh-icon-btn:active,
+.gh-burger:active {
+    background-color: rgba(150, 150, 150, 0.2);
+}
 
-    .gh-icon-btn:active,
-    .gh-burger:active {
-        background-color: rgba(150, 150, 150, 0.2);
-    }
+.gh-card-link:active {
+    background-color: rgba(150, 150, 150, 0.1);
+}
 
-    .gh-card-link:active {
-        background-color: rgba(150, 150, 150, 0.1);
-    }
+.gh-navigation-link:active {
+    background-color: rgba(150, 150, 150, 0.18);
+}
 
-    .gh-navigation-link:active {
-        background-color: rgba(150, 150, 150, 0.18);
-    }
+.gh-toc a.toc-link:active {
+    background-color: rgba(150, 150, 150, 0.18) !important;
+}
 
-    .gh-toc a.toc-link:active {
-        background-color: rgba(150, 150, 150, 0.18) !important;
-    }
-
-    .gh-btn:active,
-    .kg-btn:active,
-    .kg-header-card-button:active {
-        background-color: initial;
-        filter: brightness(0.88);
-        transition: filter 0.15s ease;
-    }
+.gh-btn:active,
+.kg-btn:active,
+.kg-header-card-button:active {
+    filter: brightness(0.88);
+    transition: filter 0.15s ease;
 }
 
 .gh-icon-btn {
@@ -620,6 +795,10 @@ html.dark-mode .gh-dropdown {
     .gh-has-tooltip:hover .gh-icon-tooltip {
         opacity: 1;
     }
+}
+
+.gh-has-tooltip:focus-visible .gh-icon-tooltip {
+    opacity: 1;
 }
 
 .gh-icon-tooltip.is-visible {
@@ -730,18 +909,51 @@ html.dark-mode .gh-dropdown {
 
 .has-background-about .gh-about {
     position: relative;
+    z-index: 0;
     margin-bottom: 0;
 }
 
 .has-background-about .gh-about::before {
     position: absolute;
     inset: 0;
+    z-index: 2;
+    pointer-events: none;
     content: "";
     background-color: #000;
     transition: opacity 1.5s ease;
 }
 
 .has-background-about .gh-about.initialized::before {
+    opacity: 0;
+}
+
+body.has-cover-shadow.has-background-about .gh-about::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.32) 0%,
+        rgba(0, 0, 0, 0) 28%,
+        rgba(0, 0, 0, 0) 58%,
+        rgba(0, 0, 0, 0.48) 100%
+    );
+}
+
+body.is-light-bg.has-cover-shadow.has-background-about .gh-about::after {
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0) 28%,
+        rgba(255, 255, 255, 0) 58%,
+        rgba(255, 255, 255, 0.5) 100%
+    );
+}
+
+body.cover-ui-hidden.has-cover-shadow.has-background-about .gh-about::after {
     opacity: 0;
 }
 
@@ -762,13 +974,15 @@ html.dark-mode .gh-dropdown {
     object-fit: cover;
 }
 
-.has-dark-cover .gh-about-image {
-    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+.has-dark-cover .gh-about-image-light {
+    z-index: -2;
 }
 
 .has-dark-cover .gh-about-image-dark {
+    z-index: -1;
     opacity: 0;
     visibility: hidden;
+    transition: opacity var(--transition-duration) ease-in-out, visibility var(--transition-duration) ease-in-out;
 }
 
 html.is-dark-mode .has-dark-cover .gh-about-image-dark {
@@ -776,25 +990,16 @@ html.is-dark-mode .has-dark-cover .gh-about-image-dark {
     visibility: visible;
 }
 
-html.is-dark-mode .has-dark-cover .gh-about-image-light {
-    opacity: 0;
-    visibility: hidden;
-}
-
 @media (prefers-color-scheme: dark) {
     html:not(.is-light-mode) .has-dark-cover .gh-about-image-dark {
         opacity: 1;
         visibility: visible;
     }
-
-    html:not(.is-light-mode) .has-dark-cover .gh-about-image-light {
-        opacity: 0;
-        visibility: hidden;
-    }
 }
 
 .has-background-about .gh-about-content {
     position: sticky;
+    z-index: 1;
     bottom: 5rem;
     display: flex;
     flex-direction: column;
@@ -845,7 +1050,6 @@ html.is-dark-mode .has-dark-cover .gh-about-image-light {
     cursor: pointer;
     border: 0;
     justify-content: flex-end;
-    outline: none;
     padding: 0.3em;
     border-radius: 0.6rem !important;
 }
@@ -856,62 +1060,43 @@ html.is-dark-mode .has-dark-cover .gh-about-image-light {
 }
 
 .cover-arrow.has-label {
-    position: relative;
-    border-top-left-radius: 0 !important;
-    border-bottom-left-radius: 0 !important;
+    gap: 0.35em;
+    padding-left: 0.4875em;
+    flex-shrink: 0;
 }
 
-.cover-arrow.has-label::before {
-    content: "Posts";
-    position: absolute;
-    right: 100%;
-    padding-left: 0.4875em;
-    padding-right: 8px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    border-radius: 0.6rem 0 0 0.6rem;
+.cover-arrow-label {
     font-size: clamp(2rem, 0.36vw + 1.83rem, 2.4rem);
     font-weight: 450;
     letter-spacing: -0.008em;
+    line-height: 1;
     user-select: none;
     white-space: nowrap;
-    top: 0;
-    color: inherit;
-    text-shadow: inherit;
-    transition: background-color 0.15s ease;
 }
 
-@media (pointer: coarse) {
-    .cover-arrow.has-label:active::before {
-        background-color: rgba(150, 150, 150, 0.18);
-    }
-}
-
-/* Hover dim for cover arrow — mouse only */
+/* Hover dim for cover arrow — mouse only; keep background-color transition synchronized */
 @media (hover: hover) and (pointer: fine) {
     .cover-arrow:hover {
         opacity: 0.8;
-        transition: none !important;
     }
 }
 
-.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .cover-arrow.has-label::before {
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .cover-arrow-label {
     font-family: var(--gh-font-body, var(--font-serif));
 }
 
-.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .cover-arrow.has-label::before {
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .cover-arrow-label {
     font-family: var(--gh-font-body, var(--font-mono));
 }
 
 @media (max-width: 767px) {
-    .cover-arrow.has-label::before {
+    .cover-arrow-label {
         display: none;
     }
 
     .cover-arrow.has-label {
-        border-top-left-radius: 0.6rem !important;
-        border-bottom-left-radius: 0.6rem !important;
+        gap: 0;
+        padding-left: 0.3em;
     }
 }
 
@@ -1259,15 +1444,31 @@ html.is-dark-mode .has-dark-cover .gh-about-image-light {
 
 
 .gh-article-meta {
-    grid-column: 1 / span 12;
-    margin-top: 24px;
+    margin-top: 0;
+    margin-bottom: clamp(3.2rem, 2vw + 2rem, 4.8rem);
+    display: flex;
+    align-items: center;
+    gap: 18px 16px;
+    flex-wrap: wrap;
+    line-height: 1.4;
+}
+
+.gh-content>.gh-article-meta+* {
+    margin-top: 0 !important;
+}
+
+.gh-article-meta-author {
     display: flex;
     align-items: center;
     gap: 16px;
-    flex-wrap: nowrap;
+    min-width: 0;
 }
 
 .gh-article-meta-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 11rem;
     min-width: 0;
 }
 
@@ -1276,6 +1477,7 @@ html.is-dark-mode .has-dark-cover .gh-about-image-light {
     margin-left: -16px;
     gap: 0;
     row-gap: 4px;
+    line-height: 1.35;
 }
 
 .gh-article-meta .gh-card-meta>* {
@@ -1293,6 +1495,42 @@ html.is-dark-mode .has-dark-cover .gh-about-image-light {
     content: "";
     background-color: currentColor;
     border-radius: 50%;
+}
+
+.gh-article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.gh-content a.gh-article-tag,
+.gh-article-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0.25rem 1rem;
+    border-radius: 99px;
+    background-color: var(--color-utility-gray);
+    border: 1px solid var(--color-border);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gh-content a.gh-article-tag:hover,
+    .gh-article-tag:hover {
+        background-color: rgba(150, 150, 150, 0.18);
+        color: var(--color-primary-text);
+    }
+    .gh-content a.gh-article-tag:active,
+    .gh-article-tag:active {
+        background-color: rgba(150, 150, 150, 0.28);
+    }
 }
 
 .gh-article-meta .gh-button-share {
@@ -1335,8 +1573,8 @@ html.is-dark-mode .has-dark-cover .gh-about-image-light {
 
 .gh-article-meta .gh-author-image {
     display: block;
-    width: 46px;
-    height: 46px;
+    width: 52px;
+    height: 52px;
     border: 1px solid var(--color-border);
     border-radius: 50%;
     overflow: hidden;
@@ -1365,8 +1603,8 @@ html.is-dark-mode .has-dark-cover .gh-about-image-light {
 }
 
 .gh-article-meta .gh-author-name-list {
-    margin-bottom: -2px;
-    line-height: 1.35;
+    margin-bottom: 0;
+    line-height: 1.3;
 }
 
 .gh-article-meta .gh-author-name-list a {
@@ -1387,17 +1625,23 @@ html.is-dark-mode .has-dark-cover .gh-about-image-light {
     color: var(--color-secondary-text);
 }
 
+.gh-article-meta .gh-article-date {
+    margin-top: 0;
+}
+
 a.gh-article-date {
     display: inline-block;
 }
 
 .gh-article-meta .gh-card-meta a.gh-article-date {
     padding: 0.3em;
-    margin-top: calc(4px - 0.3em);
+    margin-top: -0.3em;
     margin-bottom: -0.3em;
     margin-left: calc(16px - 0.3em);
     margin-right: -0.3em;
     border-radius: 0.5rem;
+    color: inherit;
+    text-decoration: none;
 }
 
 .gh-article-meta .gh-card-meta a.gh-article-date::before {
@@ -1417,6 +1661,33 @@ a.gh-article-date {
 @media (min-width: 992px) {
     body:not(.no-toc) .gh-content>.gh-article-header {
         grid-column: 4 / span 9;
+    }
+
+    .gh-content:has(> .gh-article-meta) {
+        min-height: 24rem;
+    }
+
+    .gh-content>.gh-article-meta {
+        position: absolute;
+        top: 0;
+        grid-column: 1 / span 3;
+        width: 100%;
+        padding-right: var(--gap);
+        box-sizing: border-box;
+        margin: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .gh-content>.gh-article-meta .gh-article-meta-author {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 12px 14px;
+    }
+
+    .gh-content>.gh-article-meta .gh-button-share {
+        margin-left: 0;
     }
 }
 
@@ -1532,6 +1803,21 @@ a.gh-article-date {
     .gh-article-meta-wrapper {
         flex-grow: 1;
     }
+
+    .gh-article-meta .gh-article-meta-author {
+        order: 1;
+        flex: 1 1 auto;
+    }
+
+    .gh-article-meta .gh-button-share {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .gh-article-tags {
+        order: 3;
+        flex-basis: 100%;
+    }
 }
 
 @media (max-width: 767px) {
@@ -1547,30 +1833,6 @@ a.gh-article-date {
 
     .gh-content {
         font-size: var(--content-font-size);
-    }
-
-    .gh-article-meta {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        row-gap: 16px;
-        column-gap: 16px;
-    }
-
-    .gh-article-meta .gh-author-image-list {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .gh-article-meta .gh-button-share {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: end;
-        margin-left: 0;
-    }
-
-    .gh-article-meta-wrapper {
-        grid-column: 1 / span 2;
-        grid-row: 2;
     }
 }
 
@@ -1732,7 +1994,15 @@ a.gh-article-date {
 }
 
 .gh-author-social-link {
-    line-height: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.2rem;
+    min-height: 3.2rem;
+    padding: 0.6rem;
+    margin: -0.6rem;
+    border-radius: 0.6rem;
+    line-height: 1;
 }
 
 /* Footer
@@ -1841,44 +2111,71 @@ a.gh-article-date {
 
 .toc-list {
     list-style: none;
-    padding-left: 1.5rem;
+    padding-left: 0;
+    margin: 0;
 }
 
-.toc-list-item>.toc-list {
+/* Remove .gh-content's 0.8rem list item spacing inside TOC so entries stay compact
+   and nested guide lines stay continuous. */
+.gh-content .gh-toc :is(li + li, li :is(ul, ol)) {
+    margin-top: 0;
+}
+
+/* Indentation guide lines beyond h2, aligned to the left edge of the higher heading text character */
+.gh-toc .toc-list .toc-list {
+    position: relative;
+    margin-left: 0;
     padding-left: 1.5rem;
+    border-left: 1px solid var(--color-border);
 }
 
 a.toc-link {
+    position: relative;
     color: var(--color-secondary-text);
-    height: 100%;
+    height: auto;
     text-decoration: none;
     font-size: 16px;
-    display: block;
+    line-height: 1.4;
+    display: inline-block;
+    max-width: calc(100% + 0.8em);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
     border-radius: 0.4rem;
-    padding: 0.15em 0.4em;
+    padding: 0.18em 0.4em;
     margin: 0 -0.4em;
     transition: background-color 0.15s ease;
 }
 
-.gh-toc .is-active-link::before {
-    background-color: var(--ghost-accent-color);
-    /* Defines TOC accent color based on Accent color set in Ghost Admin */
+.toc-link::before {
+    content: none;
+    width: 0px;
+}
+
+/* Active accent segment on the nested guide line (beyond h2) */
+.gh-toc .toc-list .toc-list .is-active-li > .is-active-link::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem + 0.4em - 1.5px);
+    top: 0;
+    bottom: 0;
+    height: auto;
+    margin-top: 0;
+    width: 2px;
+    background-color: var(--accessible-accent-color, var(--ghost-accent-color));
 }
 
 .is-active-li>.is-active-link {
     font-weight: normal;
 }
 
-.toc-link::before {
-    background-color: var(--background-color);
-    width: 0px;
-}
-
-.gh-toc::before {
-    content: "On this page";
+.gh-content .gh-toc-heading {
     display: flex;
-    font-weight: bold;
-    margin-bottom: 16px;
+    font-family: var(--gh-font-body, var(--font-sans));
+    font-size: var(--content-font-size);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.7;
+    margin: 0 0 16px;
 }
 
 .gh-content *+.gh-sidebar {
@@ -1906,19 +2203,24 @@ a.toc-link {
         position: absolute;
         top: 0;
         bottom: 0;
-        grid-column: 1/ span 3;
-        /* Place the TOC to the left of the content */
+        grid-column: 10 / span 3;
+        /* Place the TOC to the right of the content with gutter separation */
         width: 100%;
-        max-width: calc(100% - 6px);
-        /* Account for border width */
+        padding-left: var(--gap);
+        box-sizing: border-box;
     }
 
-    .gh-toc {
+    .gh-toc-sticky {
         position: sticky;
         /* On larger screens, TOC will stay in the same spot on the page */
         top: 2em;
         /* Height of the header + some spacing */
-        max-width: 100%;
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 4px 12px;
+        margin: -4px -12px;
+        overscroll-behavior: contain;
     }
 
     .gh-content :is(.kg-card, table)+ :not(.kg-card):not(table):not([id]) {
@@ -2173,14 +2475,17 @@ body main .kg-card.kg-header-card+.kg-card.kg-header-card {
 
 /* Share button
 /* ---------------------------------------------------------- */
+.gh-content a.gh-button-share,
 .gh-button-share {
     letter-spacing: 0;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-control-border);
     border-radius: 99px;
     padding: 6px 16px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    color: var(--color-primary-text);
+    text-decoration: none;
 }
 
 .gh-button-share svg {
@@ -2241,7 +2546,7 @@ body main .kg-card.kg-header-card+.kg-card.kg-header-card {
     align-items: center !important;
     width: 100% !important;
     background-color: transparent !important;
-    border: 1px solid var(--color-border) !important;
+    border: 1px solid var(--color-control-border) !important;
     color: var(--color-primary-text) !important;
     text-align: left !important;
     border-radius: 0.8rem;
@@ -2249,19 +2554,21 @@ body main .kg-card.kg-header-card+.kg-card.kg-header-card {
     font-family: var(--gh-font-body, var(--font-sans)) !important;
 }
 
-@media (pointer: coarse) {
-    .tag-hash-nav-page .gh-content .kg-button-card .kg-btn {
-        transition: background-color 0.15s ease !important;
-    }
+.tag-hash-nav-page .gh-content .kg-button-card .kg-btn {
+    transition: background-color 0.15s ease !important;
+}
 
-    .tag-hash-nav-page .gh-content .kg-button-card .kg-btn:active {
-        background-color: rgba(150, 150, 150, 0.18) !important;
-    }
+.tag-hash-nav-page .gh-content .kg-button-card .kg-btn:active {
+    background-color: rgba(150, 150, 150, 0.18) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .tag-hash-nav-page .gh-content .kg-button-card .kg-btn:hover {
         background-color: rgba(150, 150, 150, 0.18) !important;
+    }
+
+    .tag-hash-nav-page .gh-content .kg-button-card .kg-btn:active {
+        background-color: rgba(150, 150, 150, 0.28) !important;
     }
 }
 
@@ -2459,30 +2766,28 @@ button {
     }
 }
 
-@media (pointer: coarse) {
-    .kg-bookmark-container,
-    .kg-bookmark-content,
-    .kg-bookmark-thumbnail,
-    .kg-bookmark-thumbnail::after {
-        transition: background-color 0.1s ease;
-    }
-    /* Ghost's own file.css sets `transition: all ease-in-out .35s` on the
-       container (0,2,1) — higher specificity than a plain
-       `.kg-file-card-container` selector, so it silently won and made the
-       tap fade noticeably slower than the bookmark card's 0.1s. Matching
-       ancestor prefix + !important guarantees our timing wins instead. */
-    .gh-content .kg-file-card a.kg-file-card-container {
-        transition: background-color 0.1s ease, border-color 0.1s ease !important;
-    }
-    .gh-content .kg-bookmark-container:active,
-    .gh-content .kg-bookmark-container:active .kg-bookmark-content,
-    .gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail,
-    .gh-content .kg-file-card-container:active {
-        background-color: rgba(150, 150, 150, 0.18) !important;
-    }
-    .gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail::after {
-        background-color: rgba(150, 150, 150, 0.18) !important;
-    }
+.kg-bookmark-container,
+.kg-bookmark-content,
+.kg-bookmark-thumbnail,
+.kg-bookmark-thumbnail::after {
+    transition: background-color 0.1s ease;
+}
+/* Ghost's own file.css sets `transition: all ease-in-out .35s` on the
+   container (0,2,1) — higher specificity than a plain
+   `.kg-file-card-container` selector, so it silently won and made the
+   tap fade noticeably slower than the bookmark card's 0.1s. Matching
+   ancestor prefix + !important guarantees our timing wins instead. */
+.gh-content .kg-file-card a.kg-file-card-container {
+    transition: background-color 0.1s ease, border-color 0.1s ease !important;
+}
+.gh-content .kg-bookmark-container:active,
+.gh-content .kg-bookmark-container:active .kg-bookmark-content,
+.gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail,
+.gh-content .kg-file-card-container:active {
+    background-color: rgba(150, 150, 150, 0.18) !important;
+}
+.gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail::after {
+    background-color: rgba(150, 150, 150, 0.18) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2490,7 +2795,7 @@ button {
        instant; the file card inherits Ghost's `transition: all .35s` on the
        container and `transition: opacity .35s` on the icon tint, giving it
        an unwanted fade-in on mouse hover. Kill both so hover is instant here
-       too, matching the rest of the theme — the fade stays only for touch. */
+       too, matching the rest of the theme — the fade stays on :active. */
     .gh-content .kg-file-card a.kg-file-card-container,
     .gh-content .kg-file-card-container .kg-file-card-icon:before {
         transition: none !important;
@@ -2507,6 +2812,16 @@ button {
     }
     .gh-content .kg-bookmark-container:hover .kg-bookmark-thumbnail::after {
         background-color: rgba(150, 150, 150, 0.18) !important;
+    }
+    .gh-content .kg-bookmark-container:active,
+    .gh-content .kg-bookmark-container:active .kg-bookmark-content,
+    .gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail,
+    .gh-content .kg-file-card-container:active,
+    .gh-button-share:active {
+        background-color: rgba(150, 150, 150, 0.28) !important;
+    }
+    .gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail::after {
+        background-color: rgba(150, 150, 150, 0.28) !important;
     }
 }
 

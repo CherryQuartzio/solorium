@@ -3,17 +3,18 @@
 
 {{#contentFor "body_class"}} ai-chat-page{{/contentFor}}
 
-<main class="gh-main gh-outer ai-chat-main">
+<main id="main-content" tabindex="-1" class="gh-main gh-outer ai-chat-main">
 
     {{!-- Full-width scroller so its scrollbar sits at the screen's right edge;
           inner column keeps the conversation centered at the content width. --}}
     <div class="ai-chat-scroll" id="ai-chat-scroll">
         <div class="ai-chat-col">
             <div class="ai-chat-welcome" id="ai-chat-welcome">
-                <p class="ai-chat-greeting" id="ai-chat-greeting">Hi, how can I help?</p>
+                <h1 class="ai-chat-greeting" id="ai-chat-greeting">Hi, how can I help?</h1>
                 <p class="ai-chat-disclaimer">AI can make mistakes. Double-check important info.</p>
             </div>
-            <div class="ai-chat-messages" id="ai-chat-messages" aria-live="polite"></div>
+            <div class="ai-chat-messages" id="ai-chat-messages"></div>
+            <div class="sr-only" id="ai-chat-live" aria-live="polite" aria-atomic="true"></div>
         </div>
     </div>
 
@@ -35,27 +36,27 @@
                 <div class="ai-chat-toolbar">
                     {{!-- Model selector dropdown --}}
                     <div class="ai-chat-model-wrap" id="ai-chat-model-wrap">
-                        <button class="ai-chat-model-display" id="ai-chat-model-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Select AI model">
+                        <button class="ai-chat-model-display" id="ai-chat-model-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="ai-chat-model-menu" aria-label="Select AI model">
                             <span class="ai-chat-model-name" id="ai-chat-model-name">No model available</span>
                             {{!-- Rate-limit warning icon (hidden by default) --}}
-                            <span class="ai-chat-model-warn" id="ai-chat-model-warn" title="Model is unavailable">
-                                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <span class="ai-chat-model-warn" id="ai-chat-model-warn" aria-hidden="true" title="Model is unavailable">
+                                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2ZM9 6C9 5.44772 9.44772 5 10 5C10.5523 5 11 5.44772 11 6V10C11 10.5523 10.5523 11 10 11C9.44772 11 9 10.5523 9 10V6ZM10 15C10.5523 15 11 14.5523 11 14C11 13.4477 10.5523 13 10 13C9.44772 13 9 13.4477 9 14C9 14.5523 9.44772 15 10 15Z" fill="currentColor"/>
                                 </svg>
                             </span>
-                            <svg class="ai-chat-select-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg class="ai-chat-select-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </button>
                         {{!-- Custom Dropdown Menu --}}
-                        <ul class="ai-chat-model-menu" id="ai-chat-model-menu" role="listbox" aria-hidden="true">
+                        <ul class="ai-chat-model-menu" id="ai-chat-model-menu" role="listbox" aria-label="AI models" aria-hidden="true">
                         </ul>
                     </div>
                     {{!-- Right controls: context ring + send --}}
                     <div class="ai-chat-actions">
                         {{!-- Context window usage ring --}}
-                        <div class="ai-chat-ctx-ring" id="ai-chat-ctx-ring" aria-label="Context window usage" data-tooltip="0 / 0 tokens used (0%)" tabindex="0">
-                            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <button type="button" class="ai-chat-ctx-ring" id="ai-chat-ctx-ring" aria-label="Context window usage" aria-expanded="false" data-tooltip="0 / 0 tokens used (0%)">
+                            <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 {{!-- Track --}}
                                 <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.5" class="ctx-track"/>
                                 {{!-- Fill arc — stroke-dashoffset animated in JS --}}
@@ -66,7 +67,7 @@
                                     class="ctx-fill"
                                     transform="rotate(-90 18 18)"/>
                             </svg>
-                        </div>
+                        </button>
                         <button type="submit" class="ai-chat-send" id="ai-chat-send" aria-label="Send message" disabled>
                             {{> "icons/arrow-up"}}
                         </button>

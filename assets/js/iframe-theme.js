@@ -74,27 +74,56 @@
         return elevatedRgb().join(', ');
     }
 
-    // A dark-mode-friendly accent: the site accent colour brightened by +60 per channel when
-    // it is too dim to read on a dark background. This is the same adjustment theme-head.js
-    // applies to in-content links/code, kept in sync so thin accent-coloured UI (e.g. Portal's
-    // "Sign up" link) stays legible. A bright-enough accent is returned unchanged.
+    function relLuminance(rgb) {
+        var c = rgb.map(function (v) {
+            var s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    }
+
+    function contrast(rgb1, rgb2) {
+        var l1 = relLuminance(rgb1);
+        var l2 = relLuminance(rgb2);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    // A dark-mode-friendly accent: lighten toward white until >= 4.5:1 contrast against
+    // the elevated modal surface so thin accent-coloured UI (e.g. Portal's "Sign up" link)
+    // meets WCAG AA.
     function brightenedAccent() {
         var raw = rootStyle('--ghost-accent-color', '');
         var hex = raw.replace('#', '').trim();
         if (hex.length === 3) {
             hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
         }
-        if (hex.length !== 6) {
+        if (!/^[0-9a-fA-F]{6}$/.test(hex)) {
             return raw || '#ee5b6f';
         }
-        var r = parseInt(hex.slice(0, 2), 16);
-        var g = parseInt(hex.slice(2, 4), 16);
-        var b = parseInt(hex.slice(4, 6), 16);
-        var yiq = (r * 299 + g * 587 + b * 114) / 1000;
-        if (yiq >= 128) {
+        var fg = [
+            parseInt(hex.slice(0, 2), 16),
+            parseInt(hex.slice(2, 4), 16),
+            parseInt(hex.slice(4, 6), 16)
+        ];
+        var bg = elevatedRgb();
+        if (contrast(fg, bg) >= 4.5) {
             return '#' + hex;
         }
-        return 'rgb(' + Math.min(255, r + 60) + ', ' + Math.min(255, g + 60) + ', ' + Math.min(255, b + 60) + ')';
+        var adjusted = fg.slice();
+        for (var step = 0; step <= 20; step++) {
+            var t = step / 20;
+            var candidate = [
+                Math.min(255, Math.round(fg[0] + (255 - fg[0]) * t)),
+                Math.min(255, Math.round(fg[1] + (255 - fg[1]) * t)),
+                Math.min(255, Math.round(fg[2] + (255 - fg[2]) * t))
+            ];
+            if (contrast(candidate, bg) >= 4.5) {
+                adjusted = candidate;
+                break;
+            }
+            adjusted = candidate;
+        }
+        return 'rgb(' + adjusted[0] + ', ' + adjusted[1] + ', ' + adjusted[2] + ')';
     }
 
     function searchCss(dark) {
@@ -103,13 +132,11 @@
             return font;
         }
         var bg = surfaceColor();
-        // NB: we deliberately do NOT set `color-scheme: dark` on the iframe. The parent site
-        // keeps the default (light) color-scheme, so forcing the iframe to dark creates a
-        // scheme MISMATCH, which makes the browser give the iframe an opaque canvas and kills
-        // the backdrop blur (it has nothing behind it to blur). Instead we keep the canvas
-        // transparent and neutralise the only stray light surface — the input background.
+        // Match the parent document's color-scheme (`dark`) so native controls inside the
+        // iframe follow dark mode without introducing a light/dark scheme mismatch on the
+        // transparent canvas.
         return font + [
-            'html, body { background: transparent !important; color: rgba(255, 255, 255, 0.92) !important; }',
+            'html, body { color-scheme: dark; background: transparent !important; color: rgba(255, 255, 255, 0.92) !important; }',
             // Modal surface
             '.bg-white { background-color: ' + bg + ' !important; }',
             // Selected (keyboard-navigated) result row
@@ -119,10 +146,10 @@
             // Primary text (titles, search icon, query echo)
             '.text-neutral-900, .text-neutral-800, .text-black { color: rgba(255, 255, 255, 0.92) !important; }',
             // Secondary / muted text (section labels, excerpts, "no matches", cancel)
-            '.text-neutral-500, .text-neutral-400, .text-gray-400 { color: rgba(255, 255, 255, 0.5) !important; }',
+            '.text-neutral-500, .text-neutral-400, .text-gray-400 { color: rgba(255, 255, 255, 0.64) !important; }',
             // Input: drop the UA field background (the stray light box) and let the panel show
             'input { background-color: transparent !important; color: rgba(255, 255, 255, 0.92) !important; }',
-            'input::placeholder { color: rgba(255, 255, 255, 0.4) !important; }',
+            'input::placeholder { color: rgba(255, 255, 255, 0.62) !important; }',
             // Section dividers and the "show more" button outline
             '.border-gray-200, .border-neutral-200, .border-neutral-300 { border-color: rgba(255, 255, 255, 0.12) !important; }',
             // Hover states
@@ -154,6 +181,7 @@
         // the rgb form only for drop shadows and the dim backdrop behind the modal, which
         // should stay dark in both modes.
         return font + [
+            'html { color-scheme: dark; }',
             ':root {',
             '  --white: ' + bg + ';',
             '  --whitergb: ' + surfaceRgbTriple() + ';',

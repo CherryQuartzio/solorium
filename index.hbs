@@ -7,12 +7,12 @@
             {{#match @custom.header_section_layout "=" "Large background"}}
                 {{#if @site.cover_image}}
                     <img class="gh-about-image gh-about-image-light" crossorigin="anonymous"
-                        src="{{@site.cover_image}}" alt="{{@site.title}}">
+                        src="{{@site.cover_image}}" alt="">
                 {{/if}}
                 {{#if @custom.use_dark_mode_cover}}
                     {{#if @custom.dark_mode_cover_image}}
                         <img class="gh-about-image gh-about-image-dark" crossorigin="anonymous"
-                            src="{{@custom.dark_mode_cover_image}}" alt="{{@site.title}}">
+                            src="{{@custom.dark_mode_cover_image}}" alt="">
                     {{/if}}
                 {{/if}}
             {{else}}
@@ -35,7 +35,7 @@
             {{/match}}
         {{else}}
             {{#if @site.icon}}
-                <img class="gh-about-image" src="{{@site.icon}}" alt="{{@site.title}}">
+                <img class="gh-about-image" src="{{@site.icon}}" alt="{{@site.title}}" width="128" height="128">
             {{/if}}
         {{/match}}
         <script>
@@ -45,37 +45,42 @@
                 const about = document.querySelector('.gh-about');
                 if (!about) return;
 
-                const isDarkMode = document.documentElement.classList.contains('is-dark-mode');
-                const isLightMode = document.documentElement.classList.contains('is-light-mode');
-                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const actuallyDarkMode = isDarkMode || (!isLightMode && prefersDark);
-                
                 const hasDarkCover = about.classList.contains('has-dark-cover');
-                let imageSelector = '.gh-about-image';
-                if (actuallyDarkMode && hasDarkCover) {
-                    imageSelector = '.gh-about-image-dark';
-                } else if (hasDarkCover) {
-                    imageSelector = '.gh-about-image-light';
+                const brightnessCache = new Map();
+
+                function getActiveCoverImage() {
+                    const isDarkMode = document.documentElement.classList.contains('is-dark-mode');
+                    const isLightMode = document.documentElement.classList.contains('is-light-mode');
+                    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    const actuallyDarkMode = isDarkMode || (!isLightMode && prefersDark);
+
+                    let imageSelector = '.gh-about-image';
+                    if (actuallyDarkMode && hasDarkCover) {
+                        imageSelector = '.gh-about-image-dark';
+                    } else if (hasDarkCover) {
+                        imageSelector = '.gh-about-image-light';
+                    }
+                    return about.querySelector(imageSelector);
                 }
-                const image = about.querySelector(imageSelector);
 
                 const initCover = () => {
                     about.classList.add('initialized');
                 };
 
-                if (image) {
-                    if (image.complete) {
-                        setTimeout(initCover, 50);
-                    } else {
-                        image.addEventListener('load', initCover);
+                function checkBrightness(img) {
+                    if (!img) return;
+                    const key = img.currentSrc || img.src;
+                    if (brightnessCache.has(key)) {
+                        document.body.classList.toggle('is-light-bg', brightnessCache.get(key));
+                        return;
                     }
-                    const checkBrightness = () => {
+                    const run = () => {
                         const canvas = document.createElement('canvas');
                         canvas.width = 100;
                         canvas.height = 100;
                         const ctx = canvas.getContext('2d');
                         try {
-                            ctx.drawImage(image, 0, 0, 100, 100);
+                            ctx.drawImage(img, 0, 0, 100, 100);
                             const data = ctx.getImageData(0, 0, 100, 100).data;
                             let r = 0, g = 0, b = 0;
                             const pixels = data.length / 4;
@@ -88,26 +93,43 @@
                             g = Math.floor(g / pixels);
                             b = Math.floor(b / pixels);
                             const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
-                            if (yiq >= 128) {
-                                document.body.classList.add('is-light-bg');
+                            const isLight = yiq >= 128;
+                            brightnessCache.set(key, isLight);
+                            if (img === getActiveCoverImage()) {
+                                document.body.classList.toggle('is-light-bg', isLight);
                             }
                         } catch (e) {
                             console.warn('Could not calculate cover image brightness:', e);
                         }
                     };
-
-                    if (image.complete) {
-                        checkBrightness();
+                    if (img.complete) {
+                        run();
                     } else {
-                        image.addEventListener('load', checkBrightness);
+                        img.addEventListener('load', run, { once: true });
                     }
                 }
+
+                const initialImage = getActiveCoverImage();
+                if (initialImage) {
+                    if (initialImage.complete) {
+                        setTimeout(initCover, 50);
+                    } else {
+                        initialImage.addEventListener('load', initCover, { once: true });
+                    }
+                    checkBrightness(initialImage);
+                }
+
+                window.addEventListener('solo:themechange', function () {
+                    checkBrightness(getActiveCoverImage());
+                });
             })();
         </script>
         <div class="gh-about-content">
             <div class="gh-about-content-inner">
                 {{#if @custom.primary_header}}
                     <h1 class="gh-about-primary">{{{@custom.primary_header}}}</h1>
+                {{else}}
+                    <h1 class="sr-only">{{@site.title}}</h1>
                 {{/if}}
                 {{#if @custom.secondary_header}}
                     <p class="gh-about-secondary">{{{@custom.secondary_header}}}</p>
@@ -116,13 +138,13 @@
         </div>
         {{#match @custom.header_section_layout "=" "Large background"}}
             {{#match @custom.cover_chevron_visibility "!=" "Hidden"}}
-                <button class="cover-arrow{{#match @custom.cover_chevron_visibility "=" "Icon with label"}} has-label{{/match}}" id="dismiss-cover">{{> "icons/caret-down"}}</button>
+                <button class="cover-arrow{{#match @custom.cover_chevron_visibility "=" "Icon with label"}} has-label{{/match}}" id="dismiss-cover" type="button" aria-label="Scroll to posts">{{#match @custom.cover_chevron_visibility "=" "Icon with label"}}<span class="cover-arrow-label" aria-hidden="true">Posts</span>{{/match}}{{> "icons/caret-down"}}</button>
             {{/match}}
         {{/match}}
     </div>
 </section>
 
-<main id="content" class="gh-main gh-outer">
+<main id="main-content" tabindex="-1" class="gh-main gh-outer">
     <div class="gh-feed gh-inner">
         {{#if @custom.show_restricted_posts}}
             {{#foreach posts}}

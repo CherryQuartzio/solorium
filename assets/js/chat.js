@@ -25,6 +25,7 @@ if (document.body.classList.contains('ai-chat-page')) {
     var sendBtn = document.getElementById('ai-chat-send');
     var scroll = document.getElementById('ai-chat-scroll');
     var messagesEl = document.getElementById('ai-chat-messages');
+    var liveRegion = document.getElementById('ai-chat-live');
     var greetingEl = document.getElementById('ai-chat-greeting');
     var modelWrap = document.getElementById('ai-chat-model-wrap');
     var modelBtn = document.getElementById('ai-chat-model-btn');
@@ -92,22 +93,25 @@ if (document.body.classList.contains('ai-chat-page')) {
         var defaultValue = (saved && models.includes(saved)) ? saved : models[0];
         selectedModelId = defaultValue;
 
-        models.forEach(function (modelId) {
+        models.forEach(function (modelId, idx) {
             var li = document.createElement('li');
+            li.id = 'ai-chat-option-' + idx;
             li.dataset.value = modelId;
             li.setAttribute('role', 'option');
+            li.setAttribute('tabindex', '-1');
             
             var nameSpan = document.createElement('span');
             nameSpan.textContent = stripProviderSlug(modelId);
             li.appendChild(nameSpan);
 
-            var checkSVG = '<svg class="ai-chat-model-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            var checkSVG = '<svg class="ai-chat-model-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
             li.insertAdjacentHTML('beforeend', checkSVG);
             
             if (modelId === defaultValue) {
                 li.classList.add('is-selected');
                 li.setAttribute('aria-selected', 'true');
                 if (modelName) modelName.textContent = nameSpan.textContent;
+                modelMenu.setAttribute('aria-activedescendant', li.id);
             } else {
                 li.setAttribute('aria-selected', 'false');
             }
@@ -119,7 +123,30 @@ if (document.body.classList.contains('ai-chat-page')) {
             
             modelMenu.appendChild(li);
         });
+        syncModelBtnLabel();
         modelWrap.classList.add('is-ready');
+    }
+
+    function syncModelBtnLabel() {
+        if (!modelBtn) return;
+        var name = modelName ? modelName.textContent.trim() : 'Select AI model';
+        var isLimited = !!selectedModelId && rateLimitedModels.has(selectedModelId);
+        modelBtn.setAttribute('aria-label', 'Model: ' + name + (isLimited ? ' (unavailable / rate-limited)' : ''));
+    }
+
+    function getMenuOptions() {
+        return modelMenu ? Array.from(modelMenu.querySelectorAll('[role="option"]')) : [];
+    }
+
+    function focusOptionAt(index) {
+        var options = getMenuOptions();
+        if (options.length === 0) return;
+        var clamped = (index + options.length) % options.length;
+        options.forEach(function(opt) { opt.classList.remove('is-active'); });
+        var target = options[clamped];
+        target.classList.add('is-active');
+        modelMenu.setAttribute('aria-activedescendant', target.id);
+        target.focus();
     }
 
     function selectModel(modelId, displayName) {
@@ -133,30 +160,50 @@ if (document.body.classList.contains('ai-chat-page')) {
             if (child.dataset.value === modelId) {
                 child.classList.add('is-selected');
                 child.setAttribute('aria-selected', 'true');
+                modelMenu.setAttribute('aria-activedescendant', child.id);
             } else {
                 child.classList.remove('is-selected');
                 child.setAttribute('aria-selected', 'false');
             }
         });
-        
-        closeMenu();
+        syncModelBtnLabel();
+        closeMenu(true);
+    }
+
+    function openMenu(focusTarget) {
+        if (!modelWrap || !modelMenu) return;
+        modelWrap.classList.add('is-open');
+        modelMenu.setAttribute('aria-hidden', 'false');
+        if (modelBtn) modelBtn.setAttribute('aria-expanded', 'true');
+
+        var options = getMenuOptions();
+        if (options.length > 0) {
+            var idx = options.findIndex(function(opt) { return opt.getAttribute('aria-selected') === 'true'; });
+            if (focusTarget === 'first') idx = 0;
+            else if (focusTarget === 'last') idx = options.length - 1;
+            else if (idx < 0) idx = 0;
+            focusOptionAt(idx);
+        }
     }
 
     function toggleMenu() {
         if (!modelWrap) return;
         var isOpen = modelWrap.classList.contains('is-open');
         if (isOpen) {
-            closeMenu();
+            closeMenu(true);
         } else {
-            modelWrap.classList.add('is-open');
-            if (modelBtn) modelBtn.setAttribute('aria-expanded', 'true');
+            openMenu();
         }
     }
 
-    function closeMenu() {
+    function closeMenu(restoreFocus) {
         if (!modelWrap) return;
         modelWrap.classList.remove('is-open');
-        if (modelBtn) modelBtn.setAttribute('aria-expanded', 'false');
+        if (modelMenu) modelMenu.setAttribute('aria-hidden', 'true');
+        if (modelBtn) {
+            modelBtn.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) modelBtn.focus();
+        }
     }
 
     if (modelBtn) {
@@ -164,13 +211,79 @@ if (document.body.classList.contains('ai-chat-page')) {
             e.stopPropagation();
             toggleMenu();
         });
+        modelBtn.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                openMenu('first');
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                openMenu('last');
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleMenu();
+            }
+        });
+    }
+
+    if (modelMenu) {
+        modelMenu.addEventListener('keydown', function(e) {
+            var options = getMenuOptions();
+            if (options.length === 0) return;
+            var idx = options.indexOf(document.activeElement);
+            if (idx < 0) idx = options.findIndex(function(opt) { return opt.getAttribute('aria-selected') === 'true'; });
+
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                focusOptionAt(idx + 1);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                focusOptionAt(idx - 1);
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                focusOptionAt(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                focusOptionAt(options.length - 1);
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                var chosen = options[idx >= 0 ? idx : 0];
+                if (chosen) {
+                    var label = chosen.querySelector('span');
+                    selectModel(chosen.dataset.value, label ? label.textContent : chosen.dataset.value);
+                }
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                closeMenu(true);
+            } else if (e.key === 'Tab') {
+                closeMenu(false);
+            }
+        });
     }
 
     document.addEventListener('click', function(e) {
         if (modelWrap && !modelWrap.contains(e.target)) {
-            closeMenu();
+            closeMenu(false);
+        }
+        if (ctxRing && !ctxRing.contains(e.target) && ctxRing.classList.contains('is-tooltip-open')) {
+            ctxRing.classList.remove('is-tooltip-open');
+            ctxRing.setAttribute('aria-expanded', 'false');
         }
     });
+
+    if (ctxRing) {
+        ctxRing.addEventListener('click', function(e) {
+            e.stopPropagation();
+            var isOpen = ctxRing.classList.toggle('is-tooltip-open');
+            ctxRing.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        ctxRing.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && ctxRing.classList.contains('is-tooltip-open')) {
+                e.preventDefault();
+                ctxRing.classList.remove('is-tooltip-open');
+                ctxRing.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
 
     function setModelRateLimit(modelId, limited) {
         if (limited) {
@@ -182,6 +295,7 @@ if (document.body.classList.contains('ai-chat-page')) {
         if (modelWarn) {
             modelWarn.classList.toggle('is-visible', !!selectedModelId && rateLimitedModels.has(selectedModelId));
         }
+        syncModelBtnLabel();
     }
 
     // Fetch available models from the backend.
@@ -414,6 +528,14 @@ if (document.body.classList.contains('ai-chat-page')) {
         });
     }
 
+    function announce(text) {
+        if (!liveRegion || !text) return;
+        liveRegion.textContent = '';
+        setTimeout(function () {
+            liveRegion.textContent = text;
+        }, 20);
+    }
+
     function send() {
         var text = input.value.trim();
         if (!text || awaitingReply) return;
@@ -427,6 +549,7 @@ if (document.body.classList.contains('ai-chat-page')) {
 
         awaitingReply = true;
         syncSendState();
+        announce('Assistant is replying');
 
         var typing = addBubble('assistant', 'Thinking…', 'is-typing');
         var bubble = null;
@@ -436,7 +559,8 @@ if (document.body.classList.contains('ai-chat-page')) {
         function onDelta(chunk) {
             if (!bubble) {
                 typing.remove();
-                bubble = addBubble('assistant', '', 'is-streaming'); 
+                bubble = addBubble('assistant', '', 'is-streaming');
+                bubble.setAttribute('aria-busy', 'true');
                 root = createRoot(bubble);
             }
             acc += chunk;
@@ -463,6 +587,7 @@ if (document.body.classList.contains('ai-chat-page')) {
                 typing.remove();
             } else {
                 bubble.classList.remove('is-streaming');
+                bubble.removeAttribute('aria-busy');
             }
             if (err) {
                 console.error('[chat] Stream error:', err);
@@ -479,12 +604,17 @@ if (document.body.classList.contains('ai-chat-page')) {
                         var renderedHTML = bubble.innerHTML;
                         root.unmount();
                         bubble.innerHTML = renderedHTML;
+                        announce(bubble.textContent);
                     }, 50);
+                } else {
+                    announce(acc);
                 }
             } else {
                 // No text arrived (comms failure or empty stream): apologize.
                 // Not added to history — it's a client-side message, not a turn.
-                addBubble('assistant', pickFrom(APOLOGIES));
+                var apology = pickFrom(APOLOGIES);
+                addBubble('assistant', apology);
+                announce(apology);
             }
         }
 
@@ -499,6 +629,30 @@ if (document.body.classList.contains('ai-chat-page')) {
     }
 
     if (input) {
+        var inputWrap = input.closest('.ai-chat-input-wrap');
+        var lastInputWasKeyboard = false;
+
+        document.addEventListener('keydown', function (e) {
+            if (!e.metaKey && !e.ctrlKey && !e.altKey) {
+                lastInputWasKeyboard = true;
+            }
+        }, true);
+
+        ['pointerdown', 'mousedown', 'touchstart'].forEach(function (evt) {
+            document.addEventListener(evt, function () {
+                lastInputWasKeyboard = false;
+            }, true);
+        });
+
+        if (inputWrap) {
+            input.addEventListener('focus', function () {
+                inputWrap.classList.toggle('is-keyboard-focus', lastInputWasKeyboard);
+            });
+            input.addEventListener('blur', function () {
+                inputWrap.classList.remove('is-keyboard-focus');
+            });
+        }
+
         input.addEventListener('input', function () {
             autoGrow();
             syncSendState();

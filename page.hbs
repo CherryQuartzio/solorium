@@ -2,7 +2,7 @@
 
 {{#post}}
 
-<main class="gh-main gh-outer">
+<main id="main-content" tabindex="-1" class="gh-main gh-outer">
     <div class="gh-inner page">
         <article class="gh-article {{post_class}}">
             {{#match @page.show_title_and_feature_image}}
@@ -13,6 +13,8 @@
                     {{/if}}
                     {{> "feature-image"}}
                 </header>
+            {{else}}
+                <h1 class="sr-only">{{title}}</h1>
             {{/match}}
 
             <section class="gh-canvas gh-content">
@@ -20,9 +22,12 @@
                 {{#if @custom.show_table_of_contents}}
                     {{^has tag="#no-toc"}}
                     <hr class="gh-toc-divider">
-                    <div class="gh-sidebar">
-                        <div class="gh-toc"></div>
-                    </div>
+                    <nav class="gh-sidebar" aria-label="Table of contents">
+                        <div class="gh-toc-sticky">
+                            <h2 class="gh-toc-heading">On this page</h2>
+                            <div class="gh-toc"></div>
+                        </div>
+                    </nav>
                     {{/has}}
                 {{/if}}
             </section>

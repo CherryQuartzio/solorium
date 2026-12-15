@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <meta name="theme-color" content="{{@custom.default_background_color}}">
     <!-- request search engine to not index if post has hidden tag -->
     {{#post}}
         {{#has tag="#hidden"}}
@@ -63,16 +64,6 @@
             originalAccentColorShade = (yiq >= 128) ? 'bright' : 'dim';
 
             initColorTheme();
-
-
-
-            // Event listener: Automatically change theme if system preference changes
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-                if (localStorage.getItem('autoDarkMode') === 'true') {
-                    var newColorScheme = e.matches ? 'dark' : 'light';
-                    changeColorTheme(newColorScheme);
-                }
-            });
         });
     </script>
     
@@ -81,6 +72,7 @@
 
 <body class="{{body_class}}{{{block "body_class"}}} is-head-{{#match @custom.navigation_layout "Logo on the left"}}left-logo{{else match @custom.navigation_layout "Logo in the middle"}}middle-logo{{else}}stacked{{/match}}{{#match @custom.typography "Elegant serif"}} has-serif-font{{/match}}{{#match @custom.typography "Consistent mono"}} has-mono-font{{/match}}{{#match @custom.post_feed_layout "Classic"}} has-classic-feed{{/match}}{{#match @custom.post_feed_layout "Typographic"}} has-typographic-feed{{/match}}{{#match @custom.post_feed_layout "Parallax"}} has-parallax-feed{{/match}}{{#if @custom.push_footer_out_of_view}} push-footer{{/if}}">
 <div class="gh-site">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header id="gh-head" class="gh-head gh-outer">
         <div class="gh-head-inner gh-inner">
@@ -98,98 +90,98 @@
                         {{/if}}
                     </a>
                 </div>
-                <button class="gh-search gh-icon-btn gh-has-tooltip" id="theme-button" aria-label="Toggle theme" onclick="changeColorTheme()">
-                    <div class="icon-system">
+                <button class="gh-search gh-icon-btn gh-has-tooltip js-theme-toggle" type="button" aria-label="Toggle theme">
+                    <span class="icon-system" aria-hidden="true">
                         {{> "icons/half-sun-moon"}}
-                    </div>
-                    <div class="icon-moon">
+                    </span>
+                    <span class="icon-moon" aria-hidden="true">
                         {{> "icons/moon"}}
-                    </div>
-                    <div class="icon-sun">
+                    </span>
+                    <span class="icon-sun" aria-hidden="true">
                         {{> "icons/sun"}}
-                    </div>
-                    <span class="gh-icon-tooltip">Theme</span>
+                    </span>
+                    <span class="gh-icon-tooltip" aria-hidden="true">Theme</span>
                 </button>
-                <button class="gh-search gh-icon-btn gh-has-tooltip" id="search-button" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}<span class="gh-icon-tooltip">Search</span></button>
+                <button class="gh-search gh-icon-btn gh-has-tooltip js-search-toggle" type="button" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}<span class="gh-icon-tooltip" aria-hidden="true">Search</span></button>
                 
                 {{#match @custom.show_account_on_header "Only when logged in"}}
                     {{#if @member}}
-                        <button class="gh-search gh-icon-btn gh-has-tooltip" data-portal="account" aria-label="Account">
+                        <button class="gh-search gh-icon-btn gh-has-tooltip" type="button" data-portal="account" aria-label="Account">
                             {{> "icons/account"}}
-                            <span class="gh-icon-tooltip">Account</span>
+                            <span class="gh-icon-tooltip" aria-hidden="true">Account</span>
                         </button>
                     {{/if}}
                 {{else match @custom.show_account_on_header "Always"}}
                     {{#unless @member}}
-                        <button class="gh-search gh-icon-btn gh-has-tooltip" data-portal="signin" aria-label="Sign in">
+                        <button class="gh-search gh-icon-btn gh-has-tooltip" type="button" data-portal="signin" aria-label="Sign in">
                             {{> "icons/sign-in"}}
-                            <span class="gh-icon-tooltip">Sign in</span>
+                            <span class="gh-icon-tooltip" aria-hidden="true">Sign in</span>
                         </button>
                     {{else}}
-                        <button class="gh-search gh-icon-btn gh-has-tooltip" data-portal="account" aria-label="Account">
+                        <button class="gh-search gh-icon-btn gh-has-tooltip" type="button" data-portal="account" aria-label="Account">
                             {{> "icons/account"}}
-                            <span class="gh-icon-tooltip">Account</span>
+                            <span class="gh-icon-tooltip" aria-hidden="true">Account</span>
                         </button>
                     {{/unless}}
                 {{/match}}
 
                 {{#if @site.navigation}}
-                    <button class="gh-burger gh-has-tooltip" aria-label="Toggle menu"><span class="gh-icon-tooltip">Menu</span></button>
+                    <button class="gh-burger gh-has-tooltip" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="gh-head-menu"><span class="gh-icon-tooltip" aria-hidden="true">Menu</span></button>
                 {{/if}}
             </div>
 
-            <nav class="gh-head-menu">
+            <nav id="gh-head-menu" class="gh-head-menu" aria-label="Primary navigation">
                 {{navigation}}
                 {{#unless @site.members_enabled}}
                     {{#match @custom.navigation_layout "Stacked"}}
-                        <button class="gh-search gh-icon-btn gh-has-tooltip" id="search-button" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}<span class="gh-icon-tooltip">Search</span></button>
-                        <button class="gh-search gh-icon-btn gh-has-tooltip" id="theme-button" aria-label="Toggle site theme" onclick="changeColorTheme()">
-                            <div class="icon-system">
+                        <button class="gh-search gh-icon-btn gh-has-tooltip js-search-toggle" type="button" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}<span class="gh-icon-tooltip" aria-hidden="true">Search</span></button>
+                        <button class="gh-search gh-icon-btn gh-has-tooltip js-theme-toggle" type="button" aria-label="Toggle site theme">
+                            <span class="icon-system" aria-hidden="true">
                                 {{> "icons/half-sun-moon"}}
-                            </div>
-                            <div class="icon-moon">
+                            </span>
+                            <span class="icon-moon" aria-hidden="true">
                                 {{> "icons/moon"}}
-                            </div>
-                            <div class="icon-sun">
+                            </span>
+                            <span class="icon-sun" aria-hidden="true">
                                 {{> "icons/sun"}}
-                            </div>
-                            <span class="gh-icon-tooltip">Theme</span>
+                            </span>
+                            <span class="gh-icon-tooltip" aria-hidden="true">Theme</span>
                         </button>
                     {{/match}}
                 {{/unless}}
             </nav>
 
             <div class="gh-head-actions">
-                <button class="gh-search gh-icon-btn gh-has-tooltip" id="theme-button" aria-label="Toggle theme" onclick="changeColorTheme()">
-                    <div class="icon-system">
+                <button class="gh-search gh-icon-btn gh-has-tooltip js-theme-toggle" type="button" aria-label="Toggle theme">
+                    <span class="icon-system" aria-hidden="true">
                         {{> "icons/half-sun-moon"}}
-                    </div>
-                    <div class="icon-moon">
+                    </span>
+                    <span class="icon-moon" aria-hidden="true">
                         {{> "icons/moon"}}
-                    </div>
-                    <div class="icon-sun">
+                    </span>
+                    <span class="icon-sun" aria-hidden="true">
                         {{> "icons/sun"}}
-                    </div>
-                    <span class="gh-icon-tooltip">Theme</span>
+                    </span>
+                    <span class="gh-icon-tooltip" aria-hidden="true">Theme</span>
                 </button>
-                <button class="gh-search gh-icon-btn gh-has-tooltip" id="search-button" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}<span class="gh-icon-tooltip">Search</span></button>
+                <button class="gh-search gh-icon-btn gh-has-tooltip js-search-toggle" type="button" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}<span class="gh-icon-tooltip" aria-hidden="true">Search</span></button>
                 {{#match @custom.show_account_on_header "Only when logged in"}}
                     {{#if @member}}
-                        <button class="gh-search gh-icon-btn gh-has-tooltip" data-portal="account" aria-label="Account">
+                        <button class="gh-search gh-icon-btn gh-has-tooltip" type="button" data-portal="account" aria-label="Account">
                             {{> "icons/account"}}
-                            <span class="gh-icon-tooltip">Account</span>
+                            <span class="gh-icon-tooltip" aria-hidden="true">Account</span>
                         </button>
                     {{/if}}
                 {{else match @custom.show_account_on_header "Always"}}
                     {{#unless @member}}
-                        <button class="gh-search gh-icon-btn gh-has-tooltip" data-portal="signin" aria-label="Sign in">
+                        <button class="gh-search gh-icon-btn gh-has-tooltip" type="button" data-portal="signin" aria-label="Sign in">
                             {{> "icons/sign-in"}}
-                            <span class="gh-icon-tooltip">Sign in</span>
+                            <span class="gh-icon-tooltip" aria-hidden="true">Sign in</span>
                         </button>
                     {{else}}
-                        <button class="gh-search gh-icon-btn gh-has-tooltip" data-portal="account" aria-label="Account">
+                        <button class="gh-search gh-icon-btn gh-has-tooltip" type="button" data-portal="account" aria-label="Account">
                             {{> "icons/account"}}
-                            <span class="gh-icon-tooltip">Account</span>
+                            <span class="gh-icon-tooltip" aria-hidden="true">Account</span>
                         </button>
                     {{/unless}}
                 {{/match}}
@@ -205,13 +197,13 @@
 
     <footer class="gh-foot gh-outer">
         <div class="gh-foot-inner gh-inner">
-            <nav class="gh-foot-menu">
+            <nav class="gh-foot-menu" aria-label="Footer navigation">
                 {{navigation type="secondary"}}
             </nav>
 
             <div class="gh-copyright">
                 {{#unless @custom.footer_text}}
-                    {{@site.title}} © {{date format="YYYY"}}. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+                    {{@site.title}} © {{date format="YYYY"}}. Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost<span class="sr-only"> (opens in a new tab)</span></a>
                 {{else}}
                     {{@custom.footer_text}}
                 {{/unless}}

@@ -10,6 +10,8 @@
             contentSelector: '.gh-content',
             // Which headings to grab inside of the contentSelector element.
             headingSelector: 'h1, h2, h3, h4',
+            // Exclude the TOC landmark heading itself.
+            ignoreSelector: '.gh-toc-heading',
             // Ensure correct positioning
             hasInnerContainers: true,
             collapseDepth: 6,
@@ -18,13 +20,15 @@
     }
 
     // remove table of contents if there are no headings in the content or if the page is restricted and the user doesn't have access
-    if (document.querySelector('.gh-sidebar') && (document.querySelectorAll('.gh-toc .toc-link').length === 0 || document.querySelector('.gh-cta'))) {
-        document.querySelector('.gh-sidebar').style.display = 'none';
-        if (document.querySelector('.gh-toc-divider')) {
-            document.querySelector('.gh-toc-divider').style.display = 'none';
+    var sidebar = document.querySelector('.gh-sidebar');
+    var divider = document.querySelector('.gh-toc-divider');
+    if (sidebar && (document.querySelectorAll('.gh-toc .toc-link').length === 0 || document.querySelector('.gh-cta'))) {
+        sidebar.hidden = true;
+        if (divider) {
+            divider.hidden = true;
         }
         document.body.classList.add('no-toc');
-    } else if (!document.querySelector('.gh-sidebar')) {
+    } else if (!sidebar) {
         document.body.classList.add('no-toc');
     }
 })();

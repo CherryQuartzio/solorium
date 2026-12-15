@@ -3,18 +3,85 @@
 
 var textColor, originalAccentColorShade, originalAccentColor, originalBackgroundColor;
 
+function parseHexColor(color) {
+    if (!color) return null;
+    var hex = color.trim().replace(/^#/, '');
+    if (hex.length === 3) {
+        hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+    }
+    if (!/^[0-9a-fA-F]{6}$/.test(hex)) return null;
+    return [
+        parseInt(hex.substr(0, 2), 16),
+        parseInt(hex.substr(2, 2), 16),
+        parseInt(hex.substr(4, 2), 16)
+    ];
+}
+
+function relativeLuminance(rgb) {
+    var channels = rgb.map(function (v) {
+        var c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(rgb1, rgb2) {
+    var l1 = relativeLuminance(rgb1);
+    var l2 = relativeLuminance(rgb2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+function ensureDarkModeContrast(colorStr, bgColorStr) {
+    var fg = parseHexColor(colorStr);
+    if (!fg) return colorStr;
+    var bg = parseHexColor(bgColorStr) || [0, 0, 0];
+    // Preserve Solorium's +60 channel lift on dark backgrounds when it already
+    // passes >= 4.5:1, and lighten further if an even darker accent needs it.
+    var lifted = [
+        Math.min(255, fg[0] + 60),
+        Math.min(255, fg[1] + 60),
+        Math.min(255, fg[2] + 60)
+    ];
+    if (contrastRatio(lifted, bg) >= 4.5) {
+        return 'rgb(' + lifted[0] + ', ' + lifted[1] + ', ' + lifted[2] + ')';
+    }
+    var adjusted = lifted.slice();
+    for (var step = 0; step <= 20; step++) {
+        var t = step / 20;
+        var candidate = [
+            Math.min(255, Math.round(lifted[0] + (255 - lifted[0]) * t)),
+            Math.min(255, Math.round(lifted[1] + (255 - lifted[1]) * t)),
+            Math.min(255, Math.round(lifted[2] + (255 - lifted[2]) * t))
+        ];
+        if (contrastRatio(candidate, bg) >= 4.5) {
+            adjusted = candidate;
+            break;
+        }
+        adjusted = candidate;
+    }
+    return 'rgb(' + adjusted[0] + ', ' + adjusted[1] + ', ' + adjusted[2] + ')';
+}
+
+function syncThemeMeta(bgValue) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && bgValue) {
+        meta.setAttribute('content', bgValue);
+    }
+}
+
 // Function to dynamically set text color based on background color
 function setTextColorBasedOnBackground() {
-    var bgColor = getComputedStyle(document.documentElement).getPropertyValue('--background-color').trim().slice(1);
-    var r = parseInt(bgColor.substr(0, 2), 16);
-    var g = parseInt(bgColor.substr(2, 2), 16);
-    var b = parseInt(bgColor.substr(4, 2), 16);
-    var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    var styles = getComputedStyle(document.documentElement);
+    var resolvedBg = styles.getPropertyValue('--background-color').trim();
+    var rgb = parseHexColor(resolvedBg) || [254, 254, 250];
+    var yiq = ((rgb[0] * 299) + (rgb[1] * 587) + (rgb[2] * 114)) / 1000;
 
     textColor = (yiq >= 128) ? 'dark' : 'light';
 
     document.documentElement.classList.remove('has-light-text', 'has-dark-text');
     document.documentElement.classList.add('has-' + textColor + '-text');
+    document.documentElement.style.colorScheme = (textColor === 'light') ? 'dark' : 'light';
+    syncThemeMeta(resolvedBg);
 }
 
 // To prevent theme flashing on load, apply classes and background color before the page paints.
@@ -36,25 +103,45 @@ if (_auto === 'true' || _manual === null) {
 setTextColorBasedOnBackground(); // Initial run to set text color based on initial background color
 
 function setAccentColorBasedOnTextColor() {
-    var allAtagsSelector = '.gh-content a:not(.toc-link):not(.kg-btn):not(.kg-cta-button):not(.kg-header-card-button):not(.gh-author-name-list > a):not(.kg-header-card-heading > a)';
+    var allAtagsSelector = '.gh-content a:not(.toc-link):not(.kg-btn):not(.kg-cta-button):not(.kg-header-card-button):not(.gh-author-name-list > a):not(.kg-header-card-heading > a):not(.gh-article-tag):not(.gh-button-share):not(.gh-author-image):not(.gh-article-date)';
     var allAtags = document.querySelectorAll(allAtagsSelector);
     var allBlockquotes = document.querySelectorAll('.gh-content blockquote');
     var allInlineCode = document.querySelectorAll(':not(pre) > code');
 
     if (textColor === 'dark' || originalAccentColorShade === 'bright') {
+        document.documentElement.style.setProperty('--accessible-accent-color', originalAccentColor);
         if (allAtags.length > 0) allAtags.forEach(function(a) { a.style.color = originalAccentColor; });
         if (allBlockquotes.length > 0) allBlockquotes.forEach(function(blockquote) { blockquote.style.borderColor = originalAccentColor; });
         if (allInlineCode.length > 0) allInlineCode.forEach(function(code) { code.style.color = originalAccentColor; });
     } else {
-        var accentRgb = originalAccentColor.trim().slice(1);
-        var r = Math.min(255, parseInt(accentRgb.substr(0, 2), 16) + 60);
-        var g = Math.min(255, parseInt(accentRgb.substr(2, 2), 16) + 60);
-        var b = Math.min(255, parseInt(accentRgb.substr(4, 2), 16) + 60);
+        var darkBg = getComputedStyle(document.documentElement).getPropertyValue('--dark-mode-background-color').trim();
+        var accessibleAccent = ensureDarkModeContrast(originalAccentColor, darkBg);
+        document.documentElement.style.setProperty('--accessible-accent-color', accessibleAccent);
 
-        if (allAtags.length > 0) allAtags.forEach(function(a) { a.style.color = 'rgb(' + r + ', ' + g + ', ' + b + ')'; });
-        if (allBlockquotes.length > 0) allBlockquotes.forEach(function(blockquote) { blockquote.style.borderColor = 'rgb(' + r + ', ' + g + ', ' + b + ')'; });
-        if (allInlineCode.length > 0) allInlineCode.forEach(function(code) { code.style.color = 'rgb(' + r + ', ' + g + ', ' + b + ', 1)'; });
+        if (allAtags.length > 0) allAtags.forEach(function(a) { a.style.color = accessibleAccent; });
+        if (allBlockquotes.length > 0) allBlockquotes.forEach(function(blockquote) { blockquote.style.borderColor = accessibleAccent; });
+        if (allInlineCode.length > 0) allInlineCode.forEach(function(code) { code.style.color = accessibleAccent; });
     }
+}
+
+function getCurrentThemeMode() {
+    var auto = localStorage.getItem('autoDarkMode');
+    var manual = localStorage.getItem('darkMode');
+    if (auto === 'true' || manual === null) return 'system';
+    return manual === 'true' ? 'dark' : 'light';
+}
+
+function getThemeAriaLabel(mode) {
+    if (mode === 'light') return 'Theme: Light mode. Switch to Dark mode';
+    if (mode === 'dark') return 'Theme: Dark mode. Switch to Follow system';
+    return 'Theme: Follow system. Switch to Light mode';
+}
+
+function updateThemeButtonLabels(mode) {
+    var label = getThemeAriaLabel(mode || getCurrentThemeMode());
+    document.querySelectorAll('.js-theme-toggle').forEach(function(btn) {
+        btn.setAttribute('aria-label', label);
+    });
 }
 
 function updateThemeIcon(mode) {
@@ -69,38 +156,87 @@ function updateThemeIcon(mode) {
     }
 }
 
+var themeTransitionTimer;
+function startThemeTransition() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+    document.documentElement.classList.add('is-theme-transitioning');
+    clearTimeout(themeTransitionTimer);
+    themeTransitionTimer = setTimeout(function () {
+        document.documentElement.classList.remove('is-theme-transitioning');
+    }, 550);
+}
+
+function notifyThemeChange(mode) {
+    try {
+        window.dispatchEvent(new CustomEvent('solo:themechange', {
+            detail: { mode: mode, textColor: textColor }
+        }));
+    } catch (e) {}
+}
+
+var tooltipSwapInTimer;
 var tooltipTimeout;
+var tooltipResetTimer;
 function temporarilyShowTooltip(text) {
-    var tooltips = document.querySelectorAll('#theme-button .gh-icon-tooltip');
-    
-    tooltips.forEach(function(tooltip) {
-        tooltip.classList.add('is-updating');
-        tooltip.classList.add('is-visible');
-    });
-    
-    setTimeout(function() {
+    var tooltips = document.querySelectorAll('.js-theme-toggle .gh-icon-tooltip');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    clearTimeout(tooltipSwapInTimer);
+    clearTimeout(tooltipTimeout);
+    clearTimeout(tooltipResetTimer);
+
+    if (reduceMotion) {
         tooltips.forEach(function(tooltip) {
             tooltip.textContent = text;
             tooltip.classList.remove('is-updating');
+            tooltip.classList.add('is-visible');
         });
-    }, 200);
+    } else {
+        tooltips.forEach(function(tooltip) {
+            tooltip.classList.add('is-updating');
+            tooltip.classList.add('is-visible');
+        });
+        tooltipSwapInTimer = setTimeout(function() {
+            tooltips.forEach(function(tooltip) {
+                tooltip.textContent = text;
+                tooltip.classList.remove('is-updating');
+            });
+        }, 200);
+    }
 
-    clearTimeout(tooltipTimeout);
     tooltipTimeout = setTimeout(function() {
+        if (reduceMotion) {
+            tooltips.forEach(function(tooltip) {
+                tooltip.textContent = 'Theme';
+                tooltip.classList.remove('is-updating', 'is-visible');
+            });
+            return;
+        }
         tooltips.forEach(function(tooltip) {
             tooltip.classList.add('is-updating');
         });
-        setTimeout(function() {
+        tooltipResetTimer = setTimeout(function() {
             tooltips.forEach(function(tooltip) {
                 tooltip.textContent = 'Theme';
-                tooltip.classList.remove('is-updating');
-                tooltip.classList.remove('is-visible');
-                if (tooltip.parentElement) {
-                    tooltip.parentElement.blur();
-                }
+                tooltip.classList.remove('is-updating', 'is-visible');
             });
         }, 200);
     }, 2000);
+}
+
+function applySystemColorTheme(prefersDark) {
+    startThemeTransition();
+    document.documentElement.style.setProperty(
+        '--background-color',
+        prefersDark ? 'var(--dark-mode-background-color)' : originalBackgroundColor
+    );
+    updateThemeIcon('system');
+    updateThemeButtonLabels('system');
+    setTextColorBasedOnBackground();
+    setAccentColorBasedOnTextColor();
+    notifyThemeChange('system');
 }
 
 // Function to cycle dark mode: System -> Light -> Dark
@@ -124,6 +260,8 @@ function changeColorTheme(modeOverride) {
         temporarilyShowTooltip(tooltipText);
     }
 
+    startThemeTransition();
+
     if (nextMode === 'system') {
         localStorage.setItem('autoDarkMode', 'true');
         localStorage.removeItem('darkMode');
@@ -144,10 +282,25 @@ function changeColorTheme(modeOverride) {
     }
     
     updateThemeIcon(nextMode);
+    updateThemeButtonLabels(nextMode);
     setTextColorBasedOnBackground();
     setAccentColorBasedOnTextColor();
+    notifyThemeChange(nextMode);
 }
 
 function initColorTheme() {
+    document.querySelectorAll('.js-theme-toggle').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            changeColorTheme();
+        });
+    });
+    if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+            if (getCurrentThemeMode() === 'system') {
+                applySystemColorTheme(e.matches);
+            }
+        });
+    }
+    updateThemeButtonLabels(getCurrentThemeMode());
     setAccentColorBasedOnTextColor();
 }

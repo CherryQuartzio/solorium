@@ -21,12 +21,16 @@ function initParallax() {
 
 (function () {
     const dismissBtn = document.getElementById('dismiss-cover');
-    const content = document.getElementById('content');
+    const content = document.getElementById('main-content') || document.getElementById('content');
     
     if (!dismissBtn || !content) return;
 
     dismissBtn.addEventListener('click', function () {
-        content.scrollIntoView({ behavior: 'smooth' });
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        content.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        if (typeof content.focus === 'function') {
+            content.focus({ preventScroll: true });
+        }
     });
 })();
 
@@ -142,6 +146,7 @@ function initParallax() {
     // Cover idle fade: hides overlay elements (header, about content, chevron)
     // after a period of inactivity, revealing only the cover image.
     if (!document.body.classList.contains('has-background-about')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const about = document.querySelector('.gh-about');
     if (!about) return;
@@ -156,12 +161,22 @@ function initParallax() {
     const timeoutMs = parseInt(match[1], 10) * 1000;
 
     const FADE_CLASS = 'cover-ui-hidden';
+    const head = document.getElementById('gh-head');
+    const dismissBtn = document.getElementById('dismiss-cover');
     let idleTimer = null;
     let isHidden = false;
     let menuOpen = document.body.classList.contains('is-head-open');
 
+    function hasKeyboardFocusOnCoverUI() {
+        const active = document.activeElement;
+        if (!active) return false;
+        if (head && head.contains(active)) return true;
+        if (dismissBtn && (active === dismissBtn || dismissBtn.contains(active))) return true;
+        return false;
+    }
+
     function hideUI() {
-        if (window.scrollY > 50) return;
+        if (window.scrollY > 50 || hasKeyboardFocusOnCoverUI()) return;
 
         isHidden = true;
         document.body.classList.add(FADE_CLASS);
@@ -182,7 +197,7 @@ function initParallax() {
         idleTimer = setTimeout(hideUI, timeoutMs);
     }
 
-    const events = ['mousemove', 'mousedown', 'touchstart', 'touchmove', 'keydown', 'scroll', 'wheel'];
+    const events = ['mousemove', 'mousedown', 'touchstart', 'touchmove', 'keydown', 'focusin', 'scroll', 'wheel'];
     events.forEach(function (evt) {
         window.addEventListener(evt, showUI, { passive: true });
     });
@@ -228,10 +243,71 @@ function initParallax() {
     }
 
     var wasOpen = document.body.classList.contains('is-head-open');
+    var burger = document.querySelector('.gh-burger');
+    var head = document.getElementById('gh-head');
+    var outsideLandmarks = Array.prototype.slice.call(
+        document.querySelectorAll('.gh-site > :not(#gh-head):not(.skip-link)')
+    );
+
+    function getFocusableInHead() {
+        if (!head) return [];
+        return Array.prototype.slice.call(
+            head.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) {
+            var style = getComputedStyle(el);
+            return style.display !== 'none' && style.visibility !== 'hidden' && el.getClientRects().length > 0;
+        });
+    }
+
+    function syncMenuState(isOpen) {
+        if (burger) {
+            burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        outsideLandmarks.forEach(function (el) {
+            if (isOpen) {
+                el.setAttribute('inert', '');
+            } else {
+                el.removeAttribute('inert');
+            }
+        });
+    }
+
+    syncMenuState(wasOpen);
+
+    document.addEventListener('keydown', function (e) {
+        if (!document.body.classList.contains('is-head-open') || !head) return;
+
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            document.body.classList.remove('is-head-open');
+            return;
+        }
+
+        if (e.key === 'Tab') {
+            var focusables = getFocusableInHead();
+            if (focusables.length === 0) return;
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
     new MutationObserver(function () {
         var isOpen = document.body.classList.contains('is-head-open');
-        if (isOpen && !wasOpen) {
+        if (isOpen === wasOpen) return;
+        syncMenuState(isOpen);
+        if (isOpen) {
             jumpToTop();
+            var navLink = head && head.querySelector('.gh-head-menu a[href]');
+            if (navLink) navLink.focus();
+        } else if (burger) {
+            burger.focus();
         }
         wasOpen = isOpen;
     }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
