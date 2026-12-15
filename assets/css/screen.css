@@ -12,14 +12,14 @@
 @import "chrome/button.css";
 @import "chrome/navigation.css";
 
-/* Content */
+/* Content — prose/card base first, then Solorium article chrome */
 @import "content/layout.css";
+@import "content/content.css";
+@import "content/card.css";
 @import "content/post-card.css";
 @import "content/article.css";
-@import "content/content.css";
 @import "content/comments.css";
 @import "content/cta.css";
-@import "content/card.css";
 
 /* Features */
 @import "features/theme.css";

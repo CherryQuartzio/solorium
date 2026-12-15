@@ -359,33 +359,18 @@ a.gh-article-date {
     margin: 0;
 }
 
-.gh-content>*+blockquote {
-    margin-top: calc(1.2em * var(--content-spacing-multiplier, 1));
-}
-
-.gh-content>blockquote+* {
-    margin-top: calc(1.2em * var(--content-spacing-multiplier, 1));
-}
-
 .gh-content>[id] {
     font-weight: 800;
 }
 
-.gh-content>.kg-card+[id],
-.gh-content>[id]:not(:first-child) {
-    margin-top: calc(0.8em * var(--content-spacing-multiplier, 1)) !important;
-}
-
-.gh-content>*+* {
-    margin-top: calc(1.2em * var(--content-spacing-multiplier, 1));
-}
-
+/* Heading/sibling spacing lives in content/content.css (edited at source).
+   HR exceptions stay here so .gh-toc-divider is not affected. */
 .gh-content>hr:not(.gh-toc-divider) {
     margin: 0 !important;
 }
 
 .gh-content>hr:not(.gh-toc-divider)+* {
-    margin-top: calc(0.8em * var(--content-spacing-multiplier, 1)) !important;
+    margin-top: calc(0.8em * var(--content-spacing-multiplier, 1));
 }
 
 .has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content> :is([id], p, ul, ol) {
