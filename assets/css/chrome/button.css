@@ -1,0 +1,200 @@
+/* Vendored from @tryghost/shared-theme-assets@2.6.1 (Solo v1); edit in-tree — do not re-import from npm. */
+.gh-btn {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    justify-content: center;
+    padding: calc(0.75em * var(--multiplier, 1)) calc(1.15em * var(--multiplier, 1));
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-white);
+    letter-spacing: inherit;
+    cursor: pointer;
+    background-color: var(--color-darker-gray);
+    border: 0;
+    border-radius: 100px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gh-btn:hover {
+        opacity: 0.95;
+    }
+}
+
+.gh-post-upgrade-cta .gh-btn {
+    line-height: inherit;
+}
+
+.gh-primary-btn {
+    background-color: var(--ghost-accent-color);
+}
+
+.gh-outline-btn {
+    color: var(--color-darker-gray);
+    text-decoration: none;
+    background-color: transparent;
+    border: 1px solid var(--color-light-gray);
+}
+
+.gh-outline-btn:hover {
+    border-color: var(--color-mid-gray);
+    opacity: 1;
+}
+
+.gh-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--darker-gray-color);
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    outline: none;
+}
+
+.gh-icon-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.gh-text-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    color: var(--darker-gray-color);
+    letter-spacing: inherit;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    outline: none;
+    will-change: opacity;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gh-text-btn:hover {
+        opacity: 0.8;
+    }
+}
+
+
+/* --- Solorium customizations (folded from screen.css) --- */
+
+/* Share button
+/* ---------------------------------------------------------- */
+.gh-content a.gh-button-share,
+.gh-button-share {
+    letter-spacing: 0;
+    border: 1px solid var(--color-control-border);
+    border-radius: 99px;
+    padding: 6px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary-text);
+    text-decoration: none;
+}
+
+.gh-button-share svg {
+    width: 20px;
+    height: 20px;
+    stroke: "white";
+}
+
+@media (max-width: 767px) {
+    .gh-navigation {
+        font-size: 2.8rem;
+        font-weight: 500;
+    }
+
+}
+
+@media (max-width: 360px) {
+    .gh-navigation-text {
+        display: none;
+    }
+}
+
+.gh-button-share {
+    font-size: 1.7rem;
+}
+
+.gh-share-text {
+    font-weight: 600;
+}
+
+.navigation-icon {
+    display: flex;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    margin: 0 -2px;
+}
+
+.navigation-next .navigation-icon {
+    justify-content: flex-end;
+}
+
+.navigation-icon .icon {
+    width: 30px;
+    height: 30px;
+}
+
+/* Nav Page Buttons
+/* ---------------------------------------------------------- */
+
+.tag-hash-nav-page .gh-content .kg-button-card+.kg-button-card {
+    margin-top: 0 !important;
+}
+
+.tag-hash-nav-page .gh-content .kg-button-card .kg-btn {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    background-color: transparent !important;
+    border: 1px solid var(--color-control-border) !important;
+    color: var(--color-primary-text) !important;
+    text-align: left !important;
+    border-radius: 0.8rem;
+    padding: 28px 20px !important;
+    font-family: var(--gh-font-body, var(--font-sans)) !important;
+}
+
+.tag-hash-nav-page .gh-content .kg-button-card .kg-btn {
+    transition: background-color 0.15s ease !important;
+}
+
+.tag-hash-nav-page .gh-content .kg-button-card .kg-btn:active {
+    background-color: rgba(150, 150, 150, 0.18) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tag-hash-nav-page .gh-content .kg-button-card .kg-btn:hover {
+        background-color: rgba(150, 150, 150, 0.18) !important;
+    }
+
+    .tag-hash-nav-page .gh-content .kg-button-card .kg-btn:active {
+        background-color: rgba(150, 150, 150, 0.28) !important;
+    }
+}
+
+.tag-hash-nav-page .gh-content .kg-button-card .kg-btn svg {
+    margin-right: -6px !important;
+}
+
+.tag-hash-nav-page .gh-content .kg-button-card:has(+ .kg-button-card) .kg-btn {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.tag-hash-nav-page .gh-content .kg-button-card+.kg-button-card .kg-btn {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-top: none !important;
+}

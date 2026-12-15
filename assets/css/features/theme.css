@@ -1,0 +1,135 @@
+/* Solorium feature CSS (folded from screen.css) */
+
+
+
+/* Theme transitions */
+body {
+    background-color: var(--background-color);
+    transition: background-color var(--transition-duration) ease;
+}
+
+/* Synchronize foreground colors and borders with body's background transition
+   only while actively toggling light/dark mode so rest hover/tap rules stay crisp. */
+html.is-theme-transitioning body,
+html.is-theme-transitioning :is(
+    .gh-head,
+    .gh-head-logo,
+    .gh-head-menu,
+    .gh-head-menu a,
+    .gh-foot,
+    .gh-foot-menu a,
+    .gh-main,
+    .gh-content,
+    .gh-content h1,
+    .gh-content h2,
+    .gh-content h3,
+    .gh-content h4,
+    .gh-content h5,
+    .gh-content h6,
+    .gh-content p,
+    .gh-content a,
+    .gh-content li,
+    .gh-content blockquote,
+    .gh-content code,
+    .gh-content hr,
+    .gh-article-title,
+    .gh-article-excerpt,
+    .gh-article-date,
+    .gh-author-name-list a,
+    .gh-author-meta,
+    .gh-card-title,
+    .gh-card-excerpt,
+    .gh-card-meta,
+    .gh-card-access,
+    .gh-card-featured,
+    .gh-dropdown,
+    .gh-dropdown li a,
+    .gh-button-share,
+    .gh-navigation-link,
+    .gh-article-tag,
+    .gh-toc-heading,
+    a.toc-link,
+    .kg-btn,
+    .ai-chat-greeting,
+    .ai-chat-disclaimer,
+    .ai-chat-bubble,
+    .ai-chat-input-wrap,
+    .ai-chat-input,
+    .ai-chat-model-display,
+    .ai-chat-model-menu,
+    .ai-chat-model-menu li,
+    .ai-chat-model-warn
+) {
+    transition:
+        background-color var(--transition-duration) ease,
+        color var(--transition-duration) ease,
+        border-color var(--transition-duration) ease;
+}
+
+@keyframes themeIconEnter {
+    from {
+        opacity: 0.35;
+        transform: scale(0.84) rotate(-14deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+html.is-theme-transitioning .js-theme-toggle svg {
+    animation: themeIconEnter 0.25s ease-out;
+}
+
+/* dark mode
+/* ---------------------------------------------------------- */
+
+/* Define text color based on dark mode class */
+.has-light-text {
+    color: white;
+    /* Text color for light text */
+}
+
+.icon-moon,
+.icon-sun,
+.icon-system {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-moon svg,
+.icon-sun svg,
+.icon-system svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Show the correct toggle icon immediately, before main.min.js runs, to prevent the icon
+   from flashing in after load. The is-dark-mode, is-light-mode classes are set on <html> in <head>.
+   If neither is set, we default to the system icon. */
+.icon-system {
+    display: flex;
+}
+
+html.is-light-mode .icon-system {
+    display: none;
+}
+
+html.is-light-mode .icon-sun {
+    display: flex;
+}
+
+html.is-dark-mode .icon-system {
+    display: none;
+}
+
+html.is-dark-mode .icon-moon {
+    display: flex;
+}

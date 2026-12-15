@@ -1,0 +1,141 @@
+/* Solorium feature CSS (folded from screen.css) */
+
+/* Tocbot
+/* ---------------------------------------------------------- */
+
+.gh-toc>.toc-list {
+    position: relative;
+    padding-left: 0px;
+}
+
+.toc-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+/* Remove .gh-content's 0.8rem list item spacing inside TOC so entries stay compact
+   and nested guide lines stay continuous. */
+.gh-content .gh-toc :is(li + li, li :is(ul, ol)) {
+    margin-top: 0;
+}
+
+/* Indentation guide lines beyond h2, aligned to the left edge of the higher heading text character */
+.gh-toc .toc-list .toc-list {
+    position: relative;
+    margin-left: 0;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--color-border);
+}
+
+a.toc-link {
+    position: relative;
+    color: var(--color-secondary-text);
+    height: auto;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1.4;
+    display: inline-block;
+    max-width: calc(100% + 0.8em);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    border-radius: 0.4rem;
+    padding: 0.18em 0.4em;
+    margin: 0 -0.4em;
+    transition: background-color 0.15s ease;
+}
+
+.toc-link::before {
+    content: none;
+    width: 0px;
+}
+
+/* Active accent segment on the nested guide line (beyond h2) */
+.gh-toc .toc-list .toc-list .is-active-li > .is-active-link::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem + 0.4em - 1.5px);
+    top: 0;
+    bottom: 0;
+    height: auto;
+    margin-top: 0;
+    width: 2px;
+    background-color: var(--accessible-accent-color, var(--ghost-accent-color));
+}
+
+.is-active-li>.is-active-link {
+    font-weight: normal;
+}
+
+.gh-content .gh-toc-heading {
+    display: flex;
+    font-family: var(--gh-font-body, var(--font-sans));
+    font-size: var(--content-font-size);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.7;
+    margin: 0 0 16px;
+}
+
+.gh-content *+.gh-sidebar {
+    margin-top: calc(var(--header-spacing, 80px) + 3rem);
+}
+
+.gh-toc-divider {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .gh-toc-divider {
+        display: block;
+        margin-top: calc(1.2em * var(--content-spacing-multiplier, 1)) !important;
+        margin-bottom: calc(1.2em * var(--content-spacing-multiplier, 1)) !important;
+    }
+
+    .gh-content *+.gh-sidebar {
+        margin-top: 0;
+    }
+}
+
+@media (min-width: 992px) {
+    .gh-sidebar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        grid-column: 10 / span 3;
+        /* Place the TOC to the right of the content with gutter separation */
+        width: 100%;
+        padding-left: var(--gap);
+        box-sizing: border-box;
+    }
+
+    .gh-toc-sticky {
+        position: sticky;
+        /* On larger screens, TOC will stay in the same spot on the page */
+        top: 2em;
+        /* Height of the header + some spacing */
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 4px 12px;
+        margin: -4px -12px;
+        overscroll-behavior: contain;
+    }
+
+    .gh-content :is(.kg-card, table)+ :not(.kg-card):not(table):not([id]) {
+        margin-top: 0;
+    }
+
+    .gh-content :is(.kg-card, table)+ :not(.kg-card):not(table):not([id]):not(.gh-sidebar) {
+        margin-top: calc(2em*var(--content-spacing-multiplier, 1));
+    }
+
+    .gh-content *+.gh-sidebar {
+        margin-top: 0;
+    }
+
+    .is-active-li>.is-active-link {
+        font-weight: 700;
+        color: var(--color-primary-text);
+    }
+}

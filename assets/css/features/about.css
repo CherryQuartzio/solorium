@@ -1,0 +1,322 @@
+/* Solorium feature CSS (folded from screen.css) */
+
+/* About section
+/* ---------------------------------------------------------- */
+
+.gh-about {
+    margin-bottom: 40px;
+}
+
+.gh-about-content {
+    word-break: break-word;
+}
+
+.gh-about-primary {
+    max-width: 1200px;
+    font-size: clamp(3.2rem, 2.4452rem + 2.0968vw, 5.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-about-primary {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-about-primary {
+    font-family: var(--gh-font-heading, var(--font-mono));
+}
+
+.gh-about-primary a {
+    text-decoration: underline;
+}
+
+.gh-about-secondary {
+    max-width: 100%;
+    font-size: clamp(2.4rem, 0.54vw + 2.14rem, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.008em;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-about-secondary {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-about-secondary {
+    font-family: var(--gh-font-body, var(--font-mono));
+}
+
+.gh-about-primary+.gh-about-secondary {
+    max-width: 640px;
+    margin-top: 20px;
+    font-size: clamp(2rem, 0.36vw + 1.83rem, 2.4rem);
+    font-weight: 450;
+}
+
+.gh-about-secondary a {
+    text-decoration: underline;
+}
+
+/* Side by side about section
+/* ---------------------------------------------------------- */
+
+.has-side-about .gh-about {
+    margin-top: 48px;
+}
+
+.has-side-about .gh-about.no-image {
+    margin-top: 80px;
+    margin-bottom: 48px;
+}
+
+.has-side-about .gh-about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(4rem, 0.0842rem + 3.9474vw, 6.4rem);
+}
+
+.has-side-about .gh-about.no-image .gh-about-inner {
+    grid-template-columns: 1fr;
+}
+
+.has-side-about .gh-about-content-inner {
+    position: sticky;
+    top: 40px;
+}
+
+.has-side-about .gh-about-image {
+    border-radius: 0.8rem;
+}
+
+@media (max-width: 840px) {
+    .has-side-about .gh-about-inner {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 64px;
+    }
+}
+
+/* Large background about section
+/* ---------------------------------------------------------- */
+
+.has-background-about .gh-about {
+    position: relative;
+    z-index: 0;
+    margin-bottom: 0;
+}
+
+.has-background-about .gh-about::before {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    content: "";
+    background-color: #000;
+    transition: opacity 1.5s ease;
+}
+
+.has-background-about .gh-about.initialized::before {
+    opacity: 0;
+}
+
+body.has-cover-shadow.has-background-about .gh-about::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.32) 0%,
+        rgba(0, 0, 0, 0) 28%,
+        rgba(0, 0, 0, 0) 58%,
+        rgba(0, 0, 0, 0.48) 100%
+    );
+}
+
+body.is-light-bg.has-cover-shadow.has-background-about .gh-about::after {
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0) 28%,
+        rgba(255, 255, 255, 0) 58%,
+        rgba(255, 255, 255, 0.5) 100%
+    );
+}
+
+body.cover-ui-hidden.has-cover-shadow.has-background-about .gh-about::after {
+    opacity: 0;
+}
+
+.has-background-about .gh-about-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: calc(100vh - var(--announcement-height, 0px));
+    min-height: calc(100dvh - var(--announcement-height, 0px));
+}
+
+.has-background-about .gh-about-image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.has-dark-cover .gh-about-image-light {
+    z-index: -2;
+}
+
+.has-dark-cover .gh-about-image-dark {
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-duration) ease-in-out, visibility var(--transition-duration) ease-in-out;
+}
+
+html.is-dark-mode .has-dark-cover .gh-about-image-dark {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not(.is-light-mode) .has-dark-cover .gh-about-image-dark {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.has-background-about .gh-about-content {
+    position: sticky;
+    z-index: 1;
+    bottom: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    margin-top: 200px;
+    margin-bottom: 5rem;
+    text-align: left;
+}
+
+.has-background-about .gh-about-primary {
+    color: #fff;
+}
+
+.has-background-about .gh-about-secondary {
+    color: #fff;
+    opacity: 1.0;
+}
+
+.has-background-about .gh-subscribe-input {
+    color: var(--color-secondary-text-dark);
+    background-color: #fff;
+    border: 0;
+}
+
+.has-background-about .cover-arrow {
+    color: #fff;
+}
+
+@media (max-width: 991px) {
+    .has-background-about .gh-about-content {
+        max-width: none;
+    }
+}
+
+
+
+.cover-arrow {
+    display: inline-flex;
+    height: auto;
+    width: auto;
+    font-size: clamp(2rem, 0.36vw + 1.83rem, 2.4rem);
+    margin-bottom: calc(5rem + 8px - 0.3em);
+    margin-right: -0.4875em;
+    z-index: 10;
+    align-items: center;
+    background-color: transparent;
+    cursor: pointer;
+    border: 0;
+    justify-content: flex-end;
+    padding: 0.3em;
+    border-radius: 0.6rem !important;
+}
+
+.cover-arrow svg {
+    width: 1em;
+    height: 1em;
+}
+
+.cover-arrow.has-label {
+    gap: 0.35em;
+    padding-left: 0.4875em;
+    flex-shrink: 0;
+}
+
+.cover-arrow-label {
+    font-size: clamp(2rem, 0.36vw + 1.83rem, 2.4rem);
+    font-weight: 450;
+    letter-spacing: -0.008em;
+    line-height: 1;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* Hover dim for cover arrow — mouse only; keep background-color transition synchronized */
+@media (hover: hover) and (pointer: fine) {
+    .cover-arrow:hover {
+        opacity: 0.8;
+    }
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .cover-arrow-label {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .cover-arrow-label {
+    font-family: var(--gh-font-body, var(--font-mono));
+}
+
+@media (max-width: 767px) {
+    .cover-arrow-label {
+        display: none;
+    }
+
+    .cover-arrow.has-label {
+        gap: 0;
+        padding-left: 0.3em;
+    }
+}
+
+/* Typographic profile about section
+/* ---------------------------------------------------------- */
+
+.has-typographic-about .gh-about {
+    display: flex;
+    min-height: calc(100vh - 110px);
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+.has-typographic-about .gh-about-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    justify-content: flex-end;
+    width: 100%;
+    padding-bottom: clamp(2.4rem, 2rem + 1.25vw, 4rem);
+}
+
+.has-typographic-about .gh-about-image {
+    width: 128px;
+    height: 128px;
+    border-radius: 0%;
+    object-fit: cover;
+}
+
+.has-typographic-about .gh-subscribe-input {
+    margin-top: 48px;
+}

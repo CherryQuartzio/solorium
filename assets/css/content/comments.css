@@ -1,0 +1,47 @@
+/* Vendored from @tryghost/shared-theme-assets@2.6.1 (Solo v1); edit in-tree — do not re-import from npm. */
+.gh-comments {
+    margin-top: 64px;
+    margin-bottom: -24px;
+}
+
+.gh-comments-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.gh-comments .gh-comments-title {
+    margin-bottom: 28px;
+}
+
+.gh-comments-header .gh-comments-title {
+    margin-bottom: 0;
+}
+
+.gh-comments-count {
+    color: var(--color-secondary-text);
+}
+
+
+/* --- Solorium customizations (folded from screen.css) --- */
+
+/* Comments
+/* ---------------------------------------------------------- */
+
+.gh-comments {
+    margin-top: clamp(4.8rem, 4.64vw + 2.57rem, 10rem);
+}
+
+.gh-comments .gh-comments-title {
+    margin-bottom: 48px;
+    font-weight: 800;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-comments-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-comments-title {
+    font-family: var(--gh-font-heading, var(--font-mono));
+}

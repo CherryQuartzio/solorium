@@ -1,0 +1,994 @@
+/* Vendored from @tryghost/shared-theme-assets@2.6.1 (Solo v1); edit in-tree — do not re-import from npm. */
+.gh-head {
+    height: auto;
+    font-size: 1.6rem;
+    background-color: transparent;
+}
+
+.gh-head-inner {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-auto-flow: row dense;
+    column-gap: var(--head-nav-gap);
+    align-items: center;
+    height: 100%;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+@media (max-width: 767px) {
+    .gh-head-inner {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+}
+
+.gh-head-brand {
+    line-height: 1;
+}
+
+.gh-head-brand-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.gh-head-logo {
+    position: relative;
+    font-family: var(--gh-font-heading, var(--font-sans));
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.gh-head-logo img {
+    max-height: 40px;
+}
+
+.gh-head-logo img:nth-child(2) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.gh-head-menu {
+    display: flex;
+    gap: var(--head-nav-gap);
+    align-items: center;
+}
+
+.gh-head .nav {
+    display: inline-flex;
+    gap: var(--head-nav-gap);
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    white-space: nowrap;
+    list-style: none;
+}
+
+.gh-head .nav-more-toggle {
+    position: relative;
+    margin: 0 -6px;
+    font-size: inherit;
+    text-transform: inherit;
+}
+
+.gh-head .nav-more-toggle svg {
+    width: 24px;
+    height: 24px;
+}
+
+.gh-head-actions {
+    display: flex;
+    gap: var(--head-nav-gap);
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.gh-head-members {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.gh-head-btn.gh-btn {
+    font-size: inherit;
+    font-weight: 600;
+}
+
+.gh-head-btn:not(.gh-btn) {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ghost-accent-color);
+}
+
+.gh-head-btn svg {
+    width: 1.3em;
+    height: 1.3em;
+}
+
+.gh-search {
+    margin-right: -6px;
+    margin-left: -6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gh-search:hover {
+        opacity: 0.9;
+    }
+}
+
+.gh-head-brand .gh-search {
+    margin-right: 8px;
+}
+
+@media (max-width: 767px) {
+    .gh-head-members {
+        flex-direction: column-reverse;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .gh-head-actions .gh-search {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .gh-head-brand .gh-search {
+        display: none;
+    }
+}
+
+/* Header variants
+/* ---------------------------------------------------------- */
+
+/*
+======================================================================
+LOGO   Home About Collection Author Portal             Login Subscribe
+======================================================================
+*/
+
+.is-head-left-logo .gh-head-inner {
+    grid-template-columns: auto 1fr auto;
+}
+
+@media (min-width: 992px) {
+    .is-head-left-logo .gh-head-menu {
+        margin-right: 64px;
+        margin-left: 16px;
+    }
+}
+
+/*
+======================================================================
+Home About Collection            LOGO                  Login Subscribe
+======================================================================
+*/
+
+.is-head-middle-logo .gh-head-inner {
+    grid-template-columns: 1fr auto 1fr;
+}
+
+.is-head-middle-logo .gh-head-brand {
+    grid-column-start: 2;
+}
+
+.is-head-middle-logo .gh-head-actions {
+    gap: 28px;
+}
+
+@media (min-width: 992px) {
+    .is-head-middle-logo .gh-head-menu {
+        margin-right: 64px;
+    }
+}
+
+/*
+======================================================================
+Search                         LOGO                    Login Subscribe
+                 Home About Collection Author Portal
+======================================================================
+*/
+
+.is-head-stacked .gh-head {
+    position: relative;
+    height: auto;
+}
+
+.is-head-stacked .gh-head-inner {
+    grid-template-columns: 1fr auto 1fr;
+}
+
+.is-head-stacked .gh-head-brand {
+    display: flex;
+    grid-row-start: 1;
+    grid-column-start: 2;
+    min-height: 80px;
+}
+
+@media (max-width: 767px) {
+    .is-head-stacked .gh-head-brand {
+        min-height: unset;
+    }
+}
+
+@media (min-width: 992px) {
+    .is-head-stacked .gh-head-inner {
+        padding: 0;
+    }
+
+    .is-head-stacked .gh-head-brand {
+        display: flex;
+        align-items: center;
+        height: 80px;
+    }
+
+    .is-head-stacked .gh-head-menu {
+        grid-row-start: 2;
+        grid-column: 1 / 4;
+        justify-content: center;
+        height: 56px;
+        margin: 0 48px;
+    }
+
+    .is-head-stacked .gh-head-menu::before,
+    .is-head-stacked .gh-head-menu::after {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        content: "";
+        background-color: var(--color-light-gray);
+    }
+
+    .is-head-stacked .gh-head-menu::after {
+        top: 136px;
+    }
+
+    .is-head-stacked .gh-head-actions {
+        grid-row-start: 1;
+        grid-column: 1 / 4;
+        justify-content: space-between;
+    }
+}
+
+/* Transparent header
+/* ---------------------------------------------------------- */
+
+.is-head-transparent .gh-head {
+    position: absolute;
+    right: 0;
+    left: 0;
+    z-index: 90;
+    background-color: transparent;
+}
+
+.is-head-transparent .gh-head-logo,
+.is-head-transparent .gh-head-logo a,
+.is-head-transparent .gh-head .nav > li a,
+.is-head-transparent .gh-head-description,
+.is-head-transparent .gh-search,
+.is-head-transparent .gh-social,
+.is-head-transparent .nav-more-toggle,
+.is-head-transparent .gh-head-link {
+    color: var(--color-white);
+}
+
+.is-head-transparent .gh-burger::before,
+.is-head-transparent .gh-burger::after {
+    background-color: var(--color-white);
+}
+
+.is-head-transparent .gh-head-btn {
+    color: #15171a;
+    background-color: #fff;
+}
+
+.is-head-transparent .gh-head-menu::before,
+.is-head-transparent .gh-head-menu::after {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Dark header
+/* ---------------------------------------------------------- */
+
+.is-head-dark:not(.is-head-transparent) .gh-head {
+    background-color: var(--color-darker-gray);
+}
+
+.is-head-dark:not(.is-head-transparent) .gh-head-logo,
+.is-head-dark:not(.is-head-transparent) .gh-head-logo a,
+.is-head-dark:not(.is-head-transparent) .gh-head .nav a,
+.is-head-dark:not(.is-head-transparent) .gh-head-description,
+.is-head-dark:not(.is-head-transparent) .gh-search,
+.is-head-dark:not(.is-head-transparent) .gh-social,
+.is-head-dark:not(.is-head-transparent) .nav-more-toggle,
+.is-head-dark:not(.is-head-transparent) .gh-head-link {
+    color: var(--color-white);
+}
+
+.is-head-dark:not(.is-head-transparent) .gh-burger::before,
+.is-head-dark:not(.is-head-transparent) .gh-burger::after {
+    background-color: var(--color-white);
+}
+
+.is-head-dark:not(.is-head-transparent) .gh-head-btn {
+    color: #15171a;
+    background-color: #fff;
+}
+
+.is-head-dark:not(.is-head-transparent) .gh-head-menu::before,
+.is-head-dark:not(.is-head-transparent) .gh-head-menu::after {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Brand header
+/* ---------------------------------------------------------- */
+
+.is-head-brand:not(.is-head-transparent) .gh-head {
+    background-color: var(--ghost-accent-color);
+}
+
+.is-head-brand:not(.is-head-transparent) .gh-head-logo,
+.is-head-brand:not(.is-head-transparent) .gh-head-logo a,
+.is-head-brand:not(.is-head-transparent) .gh-head .nav a,
+.is-head-brand:not(.is-head-transparent) .gh-head-description,
+.is-head-brand:not(.is-head-transparent) .gh-search,
+.is-head-brand:not(.is-head-transparent) .gh-social,
+.is-head-brand:not(.is-head-transparent) .nav-more-toggle,
+.is-head-brand:not(.is-head-transparent) .gh-head-link {
+    color: var(--color-white);
+}
+
+.is-head-brand:not(.is-head-transparent) .gh-burger::before,
+.is-head-brand:not(.is-head-transparent) .gh-burger::after {
+    background-color: var(--color-white);
+}
+
+.is-head-brand:not(.is-head-transparent) .gh-head-btn {
+    color: #15171a;
+    background-color: #fff;
+}
+
+.is-head-brand:not(.is-head-transparent) .gh-head-menu::before,
+.is-head-brand:not(.is-head-transparent) .gh-head-menu::after {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Dropdown menu
+/* ---------------------------------------------------------- */
+
+.gh-dropdown {
+    position: absolute;
+    top: 100%;
+    right: -16px;
+    z-index: 90;
+    width: 200px;
+    padding: 12px 0;
+    margin-top: 24px;
+    text-align: left;
+    visibility: hidden;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 7px 20px -5px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.2s;
+    transform: translate3d(0, 6px, 0);
+}
+
+.is-head-middle-logo .gh-dropdown {
+    right: auto;
+    left: -24px;
+}
+
+.is-dropdown-mega .gh-dropdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    column-gap: 40px;
+    width: auto;
+    padding: 20px 32px;
+}
+
+.is-dropdown-open .gh-dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gh-dropdown li a {
+    display: block;
+    padding: 6px 20px;
+    color: #15171a !important;
+}
+
+.is-dropdown-mega .gh-dropdown li a {
+    padding: 8px 0;
+}
+
+/* Mobile menu
+/* ---------------------------------------------------------- */
+
+.gh-burger {
+    position: relative;
+    display: none;
+    width: 30px;
+    height: 30px;
+    padding: 0.3em;
+    margin-top: -0.3em;
+    margin-bottom: -0.3em;
+    margin-left: -6px;
+    margin-right: -2px;
+    appearance: none;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0.8rem;
+}
+
+.gh-burger::before,
+.gh-burger::after {
+    position: absolute;
+    left: 3px;
+    width: 24px;
+    height: 2px;
+    border-radius: 99px;
+    content: "";
+    background-color: var(--color-darker-gray);
+    bottom: auto;
+    transition: transform 0.2s ease, top 0.2s ease, background-color 0.2s ease;
+}
+
+.gh-burger::before {
+    top: 10px;
+}
+
+.gh-burger::after {
+    top: 18px;
+}
+
+.is-head-open .gh-burger::before {
+    top: 14px;
+    transform: rotate(45deg) scaleY(1.414);
+}
+
+.is-head-open .gh-burger::after {
+    top: 14px;
+    transform: rotate(-45deg) scaleY(1.414);
+}
+
+@media (max-width: 767px) {
+    #gh-head {
+        height: 64px;
+    }
+
+    #gh-head .gh-head-inner {
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    #gh-head .gh-head-brand {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        grid-column-start: 1;
+        align-items: center;
+        height: auto;
+        gap: 12px;
+    }
+
+    #gh-head .gh-head-logo {
+        font-size: 2.2rem;
+    }
+
+    .gh-burger {
+        display: block;
+    }
+
+    #gh-head .gh-head-menu,
+    #gh-head .gh-head-actions {
+        position: fixed;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    #gh-head .gh-head-menu {
+        transition: none;
+        transform: translateY(0);
+    }
+
+    #gh-head .nav {
+        gap: 20px;
+        align-items: center;
+        line-height: 1.4;
+    }
+
+    #gh-head .nav a {
+        font-size: 2.6rem;
+        font-weight: 600;
+        text-transform: none;
+    }
+
+    #gh-head .nav li {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    #gh-head .gh-head-actions {
+        text-align: center;
+    }
+
+    #gh-head :is(.gh-head-btn, .gh-head-link) {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    #gh-head .gh-head-btn {
+        width: 100%;
+        font-size: 1.8rem;
+        text-transform: none;
+    }
+
+    #gh-head .gh-head-btn:not(.gh-btn) {
+        font-size: 2rem;
+    }
+
+    #gh-main {
+        transition: opacity 0.4s;
+    }
+
+    .is-head-open #gh-head {
+        position: fixed;
+        inset: 0;
+        z-index: 3999999;
+        height: 100%;
+        overflow-y: scroll;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .is-head-open:not(.is-head-brand):not(.is-head-dark):not(.is-head-transparent) #gh-head {
+        background-color: var(--color-white);
+    }
+
+    .is-head-open.is-head-transparent #gh-head,
+    .is-head-open:is(.is-head-transparent, .is-head-brand) #gh-head .gh-head-actions {
+        background-color: var(--ghost-accent-color);
+    }
+
+    .is-head-open.is-head-dark #gh-head,
+    .is-head-open.is-head-dark #gh-head .gh-head-actions {
+        background-color: var(--color-darker-gray);
+    }
+
+    .is-head-open #gh-head .gh-head-menu,
+    .is-head-open #gh-head .gh-head-actions {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .is-head-open #gh-head .nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .is-head-open #gh-head .nav li {
+        opacity: 1;
+        transition: transform 0.2s, opacity 0.2s;
+        transform: translateY(0);
+    }
+
+    .is-head-open #gh-head .gh-head-actions {
+        position: sticky;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: inline-flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        padding: var(--gap) 0 calc(var(--gap) + 8px);
+        background-color: var(--color-white);
+    }
+
+    .is-head-open #gh-head :is(.gh-head-btn, .gh-head-link) {
+        opacity: 1;
+        transition: transform 0.4s, opacity 0.4s;
+        transition-delay: 0.2s;
+        transform: translateY(0);
+    }
+
+    .is-head-open #gh-head .gh-head-link {
+        transition-delay: 0.4s;
+    }
+
+    .is-head-open #gh-main {
+        opacity: 0;
+    }
+}
+
+
+/* --- Solorium customizations (folded from screen.css) --- */
+
+/* Header
+/* ---------------------------------------------------------- */
+
+.gh-head-logo {
+    font-family: Urbanist, sans-serif;
+    font-weight: 500;
+    text-transform: lowercase;
+    white-space: nowrap;
+}
+
+.gh-head-logo img {
+    max-height: 48px;
+}
+
+.gh-head-menu,
+.gh-head-link {
+    font-weight: 700;
+}
+
+.is-head-stacked .gh-head-menu::before,
+.is-head-stacked .gh-head-menu::after {
+    background-color: var(--color-border);
+}
+
+.gh-head-menu a,
+.gh-foot-menu a {
+    color: inherit;
+    display: inline-block;
+    border-radius: 0.5rem;
+    padding: 0.2em 0.3em;
+    margin: -0.2em -0.3em;
+}
+
+@media (max-width: 767px) {
+
+    /* Base acrylic menu background (follows dark mode) */
+    .is-head-open #gh-head {
+        background-color: rgba(255, 255, 255, 0.88) !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        overscroll-behavior: contain;
+    }
+
+    html.is-dark-mode .is-head-open #gh-head {
+        background-color: rgba(0, 0, 0, 0.88) !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html:not(.is-light-mode) .is-head-open #gh-head {
+            background-color: rgba(0, 0, 0, 0.88) !important;
+        }
+    }
+
+    /* Override based on cover image brightness when header is transparent (home page) */
+    .is-head-transparent.is-head-open #gh-head,
+    html.is-dark-mode .is-head-transparent.is-head-open #gh-head {
+        background-color: rgba(0, 0, 0, 0.88) !important;
+    }
+
+    .is-head-transparent.is-light-bg.is-head-open #gh-head,
+    html.is-dark-mode .is-head-transparent.is-light-bg.is-head-open #gh-head {
+        background-color: rgba(255, 255, 255, 0.88) !important;
+    }
+
+    /* Hide unused actions container on mobile */
+    .is-head-open .gh-head-actions {
+        display: none !important;
+    }
+
+    /* Keep content visible under acrylic blur and fix layout jump */
+    .is-head-open #gh-main,
+    .is-head-open .gh-main {
+        opacity: 1 !important;
+    }
+
+    html:not(.is-head-transparent) .is-head-open .gh-main {
+        margin-top: 80px;
+    }
+}
+
+#gh-head .gh-head-brand {
+    grid-template-columns: 1fr;
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
+}
+
+@media (max-width: 767px) {
+    html:not(.is-head-transparent) .is-head-open .gh-main {
+        margin-top: 64px;
+    }
+
+    #gh-head .gh-head-brand {
+        gap: 12px;
+    }
+
+    /* The shared theme expands #gh-head to `inset: 0` (full viewport, z-index
+       3999999) when the burger menu opens, which both covers the announcement
+       bar sitting above .gh-site AND pushes the menu's own logo/close/search
+       row up underneath where the bar actually renders. Push the fullscreen
+       menu down below the bar's real height (kept in sync by main.js via
+       --announcement-height) so the two don't occupy the same space, and
+       raise the bar's z-index as a safety net in case that measurement is
+       ever a frame stale. */
+    .is-head-open #gh-head {
+        top: var(--announcement-height, 0px);
+        height: calc(100% - var(--announcement-height, 0px));
+    }
+
+    body.is-head-open .gh-announcement-bar {
+        position: relative;
+        z-index: 4000000;
+    }
+
+    /* Prevent the page behind the fullscreen menu from scrolling while it's open. */
+    body.is-head-open {
+        overflow: hidden;
+    }
+}
+
+.is-head-left-logo .gh-head-inner {
+    grid-template-columns: 1fr 50% 1fr;
+}
+
+@media (min-width: 768px) {
+    .is-head-left-logo .gh-head-menu {
+        justify-content: center;
+        margin: 0;
+    }
+}
+
+/* Navigation Dropdown Menu Styling */
+.gh-dropdown {
+    right: auto;
+    left: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    background-color: #ffffff !important;
+    border-radius: 0.8rem !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+    min-width: 0 !important;
+    width: max-content !important;
+    
+    transform: translate3d(0, -4px, 0);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
+}
+
+/* Dark mode overrides (manual toggle) */
+html.is-dark-mode .gh-dropdown,
+html.dark-mode .gh-dropdown {
+    background-color: #242424 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Dark mode overrides (system preference) */
+@media (prefers-color-scheme: dark) {
+    html:not(.is-light-mode):not(.light-mode) .gh-dropdown {
+        background-color: #242424 !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+    }
+}
+
+.gh-dropdown li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* First and last items get extra top/bottom padding via margin to create the outer gap */
+.gh-dropdown li:first-child a {
+    margin-top: 0.6rem !important;
+}
+
+.gh-dropdown li:last-child a {
+    margin-bottom: 0.6rem !important;
+}
+
+.gh-dropdown li a {
+    display: block !important;
+    margin: 0 0.6rem !important;
+    padding: 0.6rem 1rem !important;
+    border-radius: 0.6rem !important;
+    color: var(--color-primary-text) !important;
+    font-family: var(--font-sans) !important;
+    font-weight: bold !important;
+    font-size: 1.5rem !important;
+    line-height: 1.6 !important;
+    white-space: nowrap !important;
+    transition: background-color 0.15s ease !important;
+}
+
+.gh-dropdown li a:active {
+    background-color: rgba(150, 150, 150, 0.18) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gh-dropdown li a {
+        transition: none !important;
+    }
+    .gh-dropdown li a:hover {
+        background-color: rgba(150, 150, 150, 0.18) !important;
+    }
+    .gh-dropdown li a:active {
+        background-color: rgba(150, 150, 150, 0.28) !important;
+    }
+}
+
+/* Navigation Dropdown Toggle Button
+   dropdown.js (Ghost core) hardcodes this button's class as
+   "nav-more-toggle gh-icon-btn". .gh-icon-btn is designed for the standalone
+   30x30px icon buttons in .gh-head-actions/.gh-head-brand — its shared-theme
+   base rule sets a hard height:30px;width:30px;padding:0 that a plain
+   `.nav-more-toggle` selector (specificity 0,1,0) can't override, since Ghost's
+   own `.gh-head .nav-more-toggle` (header.css, 0,2,0) also wins over it for
+   margin. Nav links cancel their own padding with an equal negative margin, so
+   they contribute only their line-height to the flex row's height — the
+   toggle, stuck at a fixed 30px with Ghost's margin:0 zeroing that
+   cancellation out, contributed more, growing .nav (and the header with it)
+   whenever the toggle appeared. Matching `.gh-head .nav-more-toggle`'s own
+   specificity lets us reset it back to the exact same net-zero footprint. */
+.gh-head .nav-more-toggle {
+    display: inline-flex;
+    align-items: center;
+    height: auto;
+    width: auto;
+    padding: 0.2em 0.3em;
+    margin: -0.2em -0.3em;
+    border: none;
+    background: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s ease !important;
+}
+
+/* Deliberately lower specificity (0,1,0) than the rule above: this is only
+   the default-header fallback (buttons don't inherit `color` from their
+   parent by default, unlike text links, so this replaces that browser
+   default). On the full-bleed cover page, the shared theme's own
+   .is-head-transparent/.is-head-dark/.is-head-brand rules and this theme's
+   .is-light-bg rule target `.nav-more-toggle` directly at (0,2,0)/(0,3,0),
+   so they still win here and the dots track the same dynamic white/dark
+   color — and cover-shadow's `#gh-head svg { filter: drop-shadow(...) }`
+   reaches the toggle's svg the same way, since it's a plain descendant
+   selector — as every other header icon and nav link. */
+.nav-more-toggle {
+    color: inherit;
+}
+
+/* 24px flat: the nav row's own height is governed by the nav links, whose
+   padding/margin cancel to a net line-height of 25.6px (1.6 line-height x
+   16px font-size) — so any toggle SVG at or under that stays free without
+   regrowing the row (see the fix above). 24px sits safely under that ceiling
+   with room to spare, and a flat integer avoids the fractional/rem-derived
+   size (previously 1.5rem = 15px) that made it look shrunk and kept it off
+   the device pixel grid. */
+.gh-head .nav-more-toggle svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+/* Match the nav text hover effect on all header icon buttons */
+.gh-icon-btn svg {
+    opacity: 1;
+    transition: none !important;
+}
+
+.js-search-toggle svg {
+    transform-origin: center;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.js-search-toggle:active svg {
+    transform: scale(0.86);
+}
+
+@keyframes searchClickPop {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    40% {
+        transform: scale(0.84) rotate(-8deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.js-search-toggle.is-search-clicked svg {
+    animation: searchClickPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gh-burger::before,
+.gh-burger::after {
+    opacity: 1;
+}
+
+/* Maintain dimness while dropdown is open (all devices) */
+.nav-more-toggle[aria-expanded="true"] svg,
+.is-dropdown-open .nav-more-toggle svg {
+    opacity: 0.8 !important;
+}
+
+/* Hover effects for mice only to prevent sticky hover on touch */
+@media (hover: hover) and (pointer: fine) {
+    .gh-icon-btn:hover svg,
+    .gh-burger:hover::before,
+    .gh-burger:hover::after {
+        opacity: 0.8 !important;
+    }
+}
+
+/* Gray highlight on tap */
+.nav-more-toggle:active {
+    background-color: rgba(150, 150, 150, 0.18) !important;
+}
+
+/* Removed hover background to match standard nav items */
+
+/* Gray highlight while dropdown is open */
+.nav-more-toggle[aria-expanded="true"],
+.is-dropdown-open .nav-more-toggle {
+    background-color: rgba(150, 150, 150, 0.18) !important;
+}
+
+/* Icon button tooltips
+/* ---------------------------------------------------------- */
+
+/* --- Icon tooltips --- */
+
+.gh-icon-btn {
+    border-radius: 0.8rem;
+    padding: 0.3em;
+    margin-top: -0.3em;
+    margin-bottom: -0.3em;
+}
+
+.gh-has-tooltip {
+    position: relative;
+}
+
+.gh-icon-tooltip {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-secondary-text);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.is-head-transparent .gh-icon-tooltip {
+    color: var(--color-secondary-text-light);
+}
+
+@media (hover: hover) {
+    .gh-has-tooltip:hover .gh-icon-tooltip {
+        opacity: 1;
+    }
+}
+
+.gh-has-tooltip:focus-visible .gh-icon-tooltip {
+    opacity: 1;
+}
+
+.gh-icon-tooltip.is-visible {
+    opacity: 1;
+}
+
+.gh-icon-tooltip.is-updating {
+    opacity: 0 !important;
+}
