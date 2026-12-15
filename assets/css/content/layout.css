@@ -1,0 +1,108 @@
+/* Vendored from @tryghost/shared-theme-assets@2.6.1 (Solo v1); canvas replaced with Solorium 12-col. */
+.gh-site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.gh-main {
+    flex-grow: 1;
+    padding-top: var(--header-spacing, 8rem);
+    padding-bottom: var(--header-spacing, 8rem);
+}
+
+.page-template .gh-main {
+    padding-block: 0;
+}
+
+.gh-outer {
+    padding-right: var(--gap);
+    padding-left: var(--gap);
+}
+
+.gh-inner {
+    max-width: var(--container-width, 1200px);
+    margin: 0 auto;
+}
+
+.gh-canvas {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.gh-canvas>* {
+    grid-column: 4 / span 6;
+}
+
+/* Page template: When TOC active on DESKTOP with a cover image, expand title+excerpt to fill the full header width */
+@media (min-width: 992px) {
+    body.page-template:not(.no-toc) .gh-article:not(.no-image) .gh-article-header :is(.gh-article-title, .gh-article-excerpt) {
+        grid-column: 1 / span 12;
+    }
+}
+
+/* Page template: Match content width for title+excerpt whenever there is no cover image */
+body.page-template .no-image .gh-article-header :is(.gh-article-title, .gh-article-excerpt) {
+    grid-column: 4 / span 6;
+}
+
+.gh-canvas>.kg-width-wide {
+    grid-column: 4 / span 9;
+}
+
+@media (min-width: 992px) {
+    body:not(.no-toc) .gh-canvas>.kg-width-wide {
+        grid-column: 4 / span 6;
+    }
+}
+
+.gh-canvas>.kg-width-full,
+.gh-canvas>.kg-gallery-card.kg-width-wide {
+    position: relative;
+    z-index: 20;
+    grid-column: 1 / span 12;
+    transform: translate3d(0, 0, 0);
+}
+
+.kg-width-full img {
+    width: 100%;
+}
+
+.page {
+    margin-top: var(--header-spacing, 80px);
+    margin-bottom: var(--header-spacing, 80px);
+}
+
+/* When a page hides its header (title/excerpt/feature image), avoid stacking
+   first-child content spacing on top of .page's top margin. */
+.page-template .gh-article:not(:has(> .gh-article-header)) > .gh-content,
+.page-template .gh-article:not(:has(> .gh-article-header)) > .gh-content > *:first-child:not(.kg-width-full) {
+    margin-top: 0 !important;
+}
+
+@media (max-width: 991px) {
+    .gh-canvas>* {
+        grid-column: 3 / span 8;
+    }
+
+    .gh-canvas>.kg-width-wide {
+        grid-column: 3 / span 10;
+    }
+}
+
+@media (max-width: 767px) {
+    .gh-canvas>* {
+        grid-column: 2 / span 10;
+    }
+
+    .gh-canvas>.kg-width-wide {
+        grid-column: 1 / span 12;
+    }
+}
+
+@media (max-width: 480px) {
+    .gh-canvas>* {
+        grid-column: 1 / span 12;
+    }
+}
+

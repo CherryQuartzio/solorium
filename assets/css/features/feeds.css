@@ -1,0 +1,309 @@
+/* Solorium feature CSS (folded from screen.css) */
+
+/* Post card
+/* ---------------------------------------------------------- */
+
+.gh-card-link {
+    display: block;
+    border-radius: 0.8rem;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.1s ease;
+    padding: 0.3em;
+    margin: -0.3em;
+}
+
+.gh-card-link:hover {
+    opacity: 1;
+}
+
+
+
+.gh-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.gh-card-title {
+    font-weight: 800;
+    word-break: break-word;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-card-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-card-title {
+    font-family: var(--gh-font-heading, var(--font-mono));
+}
+
+/* Title dim on hover — mouse only; touch must not trigger this */
+@media (hover: hover) and (pointer: fine) {
+    .gh-card-link:hover .gh-card-title {
+        opacity: 0.8;
+    }
+}
+
+.gh-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--color-secondary-text);
+}
+
+.gh-card-meta>* {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Unpositioned by design: each item is itself `display:flex;gap:8px`, so its
+   ::before dot sits as a normal flex child, spaced from the item's own text
+   by that same 8px — combined with .gh-card-meta's own 8px gap between
+   items, the dot lands dead-center in a 16px visual gap with no pixel math
+   needed. Do not copy the .gh-article-meta version's absolute-positioned
+   (left: -9px) technique here — that value is tuned for a 16px outer gap,
+   not this rule's 8px, and had visibly thrown the dot off-center. */
+.gh-card-meta>*+*:not(script):not(.gh-card-access)::before {
+    width: 2px;
+    height: 2px;
+    content: "";
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+.gh-card-access {
+    padding: 0 10px 0 8px;
+    margin-left: 4px;
+    background-color: var(--color-border);
+    border-radius: 40px;
+}
+
+.has-parallax-feed .gh-card-access {
+    color: black;
+    background-color: var(--color-white);
+}
+
+.gh-card-access svg {
+    margin-right: -5px;
+}
+
+.gh-card-featured {
+    padding: 0 10px 0 8px;
+    margin-left: 4px;
+    background-color: var(--color-border);
+    border-radius: 40px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 500;
+    gap: 8px;
+    width: fit-content;
+    margin-top: 8px;
+}
+
+.has-parallax-feed .gh-card-featured {
+    color: black;
+    background-color: var(--color-white);
+}
+
+.gh-card-featured svg {
+    margin-right: -5px;
+}
+
+/* Classic feed
+/* ---------------------------------------------------------- */
+
+.has-classic-feed .gh-card.no-image {
+    max-width: 1200px;
+}
+
+.has-classic-feed .gh-card+.gh-card {
+    margin-top: clamp(4.8rem, 4rem + 2.5vw, 8rem);
+}
+
+
+
+.has-classic-feed .gh-card-link {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: clamp(4rem, 3rem + 3.125vw, 8rem);
+}
+
+.has-classic-feed .gh-card-image {
+    position: relative;
+    flex: 1;
+}
+
+.has-classic-feed .gh-card-image::before {
+    display: block;
+    padding-bottom: 50%;
+    content: "";
+}
+
+.has-classic-feed .no-image .gh-card-image {
+    display: none;
+}
+
+.has-classic-feed .gh-card-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: .8rem;
+}
+
+.has-classic-feed .gh-card-wrapper {
+    flex: 1;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.has-classic-feed .gh-card-title {
+    font-size: clamp(3.2rem, 2.7rem + 1.5625vw, 5.2rem);
+}
+
+.has-classic-feed .kg-width-full .gh-card-title {
+    font-size: clamp(3.2rem, 2.4rem + 2.5vw, 6.4rem);
+}
+
+.has-classic-feed .gh-card-excerpt {
+    max-width: 100%;
+    margin-top: 16px;
+    font-size: clamp(1.8rem, 0.27vw + 1.67rem, 2.1rem);
+    font-weight: 450;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+}
+
+@media (max-width: 991px) {
+    .has-classic-feed .gh-card-link {
+        flex-direction: column;
+        gap: 32px;
+    }
+}
+
+/* Typographic feed
+/* ---------------------------------------------------------- */
+
+.has-typographic-feed.home-template .gh-main {
+    padding-top: 0;
+}
+
+.has-typographic-feed .gh-card {
+    margin-top: clamp(8rem, 6rem + 6.25vw, 16rem);
+}
+
+.has-typographic-feed .gh-card-title {
+    max-width: 1200px;
+    font-size: clamp(3.2rem, 2.4rem + 2.5vw, 6.4rem);
+    line-height: 1.1;
+}
+
+.has-typographic-feed .gh-card-excerpt {
+    max-width: 920px;
+    margin-top: 16px;
+    font-size: clamp(1.8rem, 0.27vw + 1.67rem, 2.1rem);
+    font-weight: 450;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+}
+
+.has-serif-font.has-typographic-feed:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-card-excerpt {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.has-mono-font.has-typographic-feed:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-card-excerpt {
+    font-family: var(--gh-font-body, var(--font-mono));
+}
+
+.has-typographic-feed .gh-card-meta {
+    margin-top: 16px;
+}
+
+/* Parallax feed
+/* ---------------------------------------------------------- */
+
+.has-parallax-feed .gh-card {
+    display: flex;
+    min-height: 640px;
+}
+
+.has-parallax-feed .gh-card.no-image {
+    background-color: var(--tag-color, var(--color-darker-gray));
+}
+
+.has-parallax-feed .kg-width-full .gh-card {
+    min-height: 800px;
+}
+
+.has-parallax-feed .gh-card+.gh-card {
+    margin-top: 80px;
+}
+
+.has-parallax-feed .gh-card-link {
+    position: relative;
+    display: flex;
+    flex-grow: 1;
+}
+
+.has-parallax-feed .gh-card:not(.no-image) .gh-card-link::before {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    content: "";
+    background-color: #000;
+    opacity: 0.6;
+    transition: opacity 0.4s;
+}
+
+/* Parallax overlay brightness change on hover — mouse only */
+@media (hover: hover) and (pointer: fine) {
+    .has-parallax-feed .gh-card:not(.no-image):hover .gh-card-link::before {
+        opacity: 0.4;
+    }
+}
+
+.has-parallax-feed .gh-card-image {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+}
+
+.has-parallax-feed .gh-card-wrapper {
+    position: relative;
+    justify-content: flex-end;
+    padding: 64px 48px;
+}
+
+.has-parallax-feed .kg-width-full .gh-card-wrapper {
+    padding: 64px 48px;
+}
+
+.has-parallax-feed :is(.gh-card-title, .gh-card-meta) {
+    color: #fff;
+}
+
+.has-parallax-feed .gh-card-title {
+    font-size: clamp(3.2rem, 2.4rem + 2.5vw, 6.4rem);
+    line-height: 1.1;
+}
+
+.has-parallax-feed .gh-card:not(.no-image) .gh-card-link:hover .gh-card-title {
+    opacity: 1;
+}
+
+.has-parallax-feed .kg-width-full .gh-card-title {
+    font-size: 6.4rem;
+}
+
+.has-parallax-feed .gh-card-meta {
+    margin-top: 12px;
+}

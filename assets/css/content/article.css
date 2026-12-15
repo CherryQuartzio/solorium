@@ -1,0 +1,441 @@
+/* Vendored from @tryghost/shared-theme-assets@2.6.1 (Solo v1); edit in-tree — do not re-import from npm. */
+.page-template .gh-article-header {
+    margin-top: var(--header-spacing, 80px);
+}
+
+.gh-article-tag {
+    color: var(--ghost-accent-color);
+}
+
+.gh-article-title {
+    word-break: break-word;
+}
+
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-article-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+    letter-spacing: -0.01em;
+}
+
+.gh-article-excerpt {
+    margin-top: 2rem;
+    font-size: 2.1rem;
+    line-height: 1.5;
+    color: var(--color-secondary-text);
+}
+
+.has-serif-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-article-excerpt {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.gh-article-image {
+    grid-column: wide-start/wide-end;
+    margin-top: 4rem;
+}
+
+.gh-article-image img {
+    width: 100%;
+}
+
+@media (max-width: 767px) {
+    .gh-article-excerpt {
+        font-size: 1.9rem;
+    }
+
+    .gh-article-image {
+        margin-top: 2.4rem;
+    }
+}
+
+
+/* --- Solorium customizations (folded from screen.css) --- */
+
+/* Article
+/* ---------------------------------------------------------- */
+
+
+
+.gh-article-meta {
+    margin-top: 0;
+    margin-bottom: clamp(3.2rem, 2vw + 2rem, 4.8rem);
+    display: flex;
+    align-items: center;
+    gap: 18px 16px;
+    flex-wrap: wrap;
+    line-height: 1.4;
+}
+
+.gh-content>.gh-article-meta+* {
+    margin-top: 0 !important;
+}
+
+.gh-article-meta-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.gh-article-meta-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 11rem;
+    min-width: 0;
+}
+
+.gh-article-meta .gh-card-meta {
+    margin-top: 4px;
+    margin-left: -16px;
+    gap: 0;
+    row-gap: 4px;
+    line-height: 1.35;
+}
+
+.gh-article-meta .gh-card-meta>* {
+    margin-left: 16px;
+    position: relative;
+}
+
+.gh-article-meta .gh-card-meta>*+*::before {
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    margin-top: -1px;
+    width: 2px;
+    height: 2px;
+    content: "";
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+.gh-article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.gh-content a.gh-article-tag,
+.gh-article-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0.25rem 1rem;
+    border-radius: 99px;
+    background-color: var(--color-utility-gray);
+    border: 1px solid var(--color-border);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gh-content a.gh-article-tag:hover,
+    .gh-article-tag:hover {
+        background-color: rgba(150, 150, 150, 0.18);
+        color: var(--color-primary-text);
+    }
+    .gh-content a.gh-article-tag:active,
+    .gh-article-tag:active {
+        background-color: rgba(150, 150, 150, 0.28);
+    }
+}
+
+.gh-article-meta .gh-button-share {
+    margin-left: auto;
+}
+
+.gh-article-meta .gh-author-image-list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gh-article-meta .gh-author-image-item {
+    position: relative;
+    margin-left: -12px;
+    z-index: 1;
+}
+
+.gh-article-meta .gh-author-image-item:first-child {
+    margin-left: 0;
+    z-index: 10;
+}
+
+.gh-article-meta .gh-author-image-item:nth-child(2) {
+    z-index: 9;
+}
+
+.gh-article-meta .gh-author-image-item:nth-child(3) {
+    z-index: 8;
+}
+
+.gh-article-meta .gh-author-image-item:nth-child(4) {
+    z-index: 7;
+}
+
+.gh-article-meta .gh-author-image-item:nth-child(5) {
+    z-index: 6;
+}
+
+.gh-article-meta .gh-author-image {
+    display: block;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.gh-article-meta .gh-author-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gh-article-meta .gh-author-icon {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gh-article-meta .gh-author-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--color-darker-gray);
+}
+
+.gh-article-meta .gh-author-name-list {
+    margin-bottom: 0;
+    line-height: 1.3;
+}
+
+.gh-article-meta .gh-author-name-list a {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--color-darker-gray);
+    display: inline-block;
+    padding: 0.3em;
+    margin: -0.3em;
+    border-radius: 0.5rem;
+}
+
+.gh-article-date {
+    margin-top: 4px;
+    font-size: 1.4rem;
+    color: var(--color-secondary-text);
+}
+
+.gh-article-meta .gh-article-date {
+    margin-top: 0;
+}
+
+a.gh-article-date {
+    display: inline-block;
+}
+
+.gh-article-meta .gh-card-meta a.gh-article-date {
+    padding: 0.3em;
+    margin-top: -0.3em;
+    margin-bottom: -0.3em;
+    margin-left: calc(16px - 0.3em);
+    margin-right: -0.3em;
+    border-radius: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.gh-article-meta .gh-card-meta a.gh-article-date::before {
+    left: calc(-9px + 0.3em);
+}
+
+
+
+.gh-content .gh-article-header {
+    grid-row-start: 1;
+    /* Default: centered (4 / span 6 from .gh-canvas > *) */
+    margin-top: 0;
+    margin-bottom: clamp(4.8rem, 1.43vw + 4.11rem, 6.4rem);
+}
+
+/* Only push header wider when TOC is visible beside the content (desktop) */
+@media (min-width: 992px) {
+    body:not(.no-toc) .gh-content>.gh-article-header {
+        grid-column: 4 / span 9;
+    }
+
+    .gh-content:has(> .gh-article-meta) {
+        min-height: 24rem;
+    }
+
+    .gh-content>.gh-article-meta {
+        position: absolute;
+        top: 0;
+        grid-column: 1 / span 3;
+        width: 100%;
+        padding-right: var(--gap);
+        box-sizing: border-box;
+        margin: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .gh-content>.gh-article-meta .gh-article-meta-author {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 12px 14px;
+    }
+
+    .gh-content>.gh-article-meta .gh-button-share {
+        margin-left: 0;
+    }
+}
+
+.gh-article-title {
+    grid-column: 1 / span 9;
+    font-size: clamp(4rem, 2.86vw + 2.63rem, 7.2rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-article-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-article-title {
+    font-family: var(--gh-font-heading, var(--font-mono));
+}
+
+.gh-article-excerpt {
+    grid-column: 1 / span 9;
+    max-width: 100%;
+    font-size: clamp(1.8rem, 0.54vw + 1.54rem, 2.4rem);
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-article-excerpt {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-article-excerpt {
+    font-family: var(--gh-font-body, var(--font-mono));
+}
+
+.gh-article-excerpt .emoji {
+    color: initial;
+}
+
+.gh-article-image {
+    grid-column: 1 / span 12;
+    margin-top: clamp(4rem, 3rem + 3.125vw, 8rem);
+}
+
+.gh-content {
+    --content-spacing-multiplier: 1.5;
+
+    position: relative;
+    margin-top: clamp(4rem, 3rem + 3.125vw, 8rem);
+    line-height: 1.7;
+}
+
+:is(.post-template, .page-template) .no-image .gh-content {
+    margin-top: clamp(4rem, 2.14vw + 2.97rem, 6.4rem);
+}
+
+.gh-content blockquote {
+    margin: 0;
+}
+
+.gh-content>[id] {
+    font-weight: 800;
+}
+
+/* Heading/sibling spacing lives in content/content.css (edited at source).
+   HR exceptions stay here so .gh-toc-divider is not affected. */
+.gh-content>hr:not(.gh-toc-divider) {
+    margin: 0 !important;
+}
+
+.gh-content>hr:not(.gh-toc-divider)+* {
+    margin-top: calc(0.8em * var(--content-spacing-multiplier, 1));
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content> :is([id], p, ul, ol) {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content> :is([id], p, ul, ol) {
+    font-family: var(--gh-font-body, var(--font-mono));
+}
+
+.gh-article-footer {
+    margin-top: clamp(7.8rem, 4rem + 2.5vw, 8rem);
+}
+
+@media (max-width: 991px) {
+
+    :is(.gh-article-title, .gh-article-excerpt) {
+        grid-column: 1 / span 10;
+    }
+
+    /* Page template: always center title+excerpt at narrow widths (TOC is below content) ONLY if no cover image */
+    body.page-template .no-image .gh-article-header :is(.gh-article-title, .gh-article-excerpt) {
+        grid-column: 3 / span 8;
+    }
+
+    .gh-article-meta-wrapper {
+        flex-grow: 1;
+    }
+
+    .gh-article-meta .gh-article-meta-author {
+        order: 1;
+        flex: 1 1 auto;
+    }
+
+    .gh-article-meta .gh-button-share {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .gh-article-tags {
+        order: 3;
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+
+    :is(.gh-article-title, .gh-article-excerpt) {
+        grid-column: 1 / span 12;
+    }
+
+    /* Page template: always center title+excerpt at narrow widths (TOC is below content) ONLY if no cover image */
+    body.page-template .no-image .gh-article-header :is(.gh-article-title, .gh-article-excerpt) {
+        grid-column: 2 / span 10;
+    }
+
+    .gh-content {
+        font-size: var(--content-font-size);
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* Page template: always center title+excerpt at narrow widths (TOC is below content) ONLY if no cover image */
+    body.page-template .no-image .gh-article-header :is(.gh-article-title, .gh-article-excerpt) {
+        grid-column: 1 / span 12;
+    }
+}

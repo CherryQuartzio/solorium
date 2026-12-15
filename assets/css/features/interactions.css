@@ -1,0 +1,114 @@
+/* Solorium interactions: a11y focus + tap/click feedback */
+
+/* Accessibility utilities & focus discipline
+/* ---------------------------------------------------------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: fixed;
+    top: -100%;
+    left: 1.6rem;
+    z-index: 5000000;
+    padding: 1rem 1.6rem;
+    border-radius: 0.6rem;
+    background-color: var(--background-color, #fefefa);
+    color: var(--color-primary-text);
+    border: 2px solid var(--color-primary-text);
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.skip-link:focus-visible {
+    top: 1.6rem;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:is(a, button, input, textarea, select, summary, [tabindex]):focus-visible,
+.gh-icon-btn:focus-visible,
+.gh-text-btn:focus-visible,
+.cover-arrow:focus-visible,
+.pswp__button:focus-visible,
+.pswp__button:active:focus-visible {
+    outline: 2px solid var(--color-primary-text);
+    outline-offset: 2px;
+}
+
+:is(.is-head-transparent, .has-background-about):not(.is-light-bg) :is(a, button):focus-visible,
+:is(.is-head-transparent, .has-background-about):not(.is-light-bg) .cover-arrow:focus-visible {
+    outline-color: #fff;
+}
+
+main[id]:focus {
+    outline: none;
+}
+
+.gh-content [id],
+main[id] {
+    scroll-margin-top: 8rem;
+}
+
+/* Kill native blue tap highlight universally */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle gray click/tap overlay across both touch and mouse interactions. */
+a,
+button {
+    transition: background-color 0.15s ease;
+}
+
+a:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):active,
+button:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):not(.ai-chat-send):not(.ai-chat-ctx-ring):active {
+    background-color: rgba(150, 150, 150, 0.18);
+}
+
+/* Exclude inline links within post/page body content */
+.gh-content p a:active,
+.gh-content li a:active,
+.gh-content blockquote a:active,
+.gh-content figcaption a:active {
+    background-color: transparent;
+}
+
+.gh-icon-btn:active,
+.gh-burger:active {
+    background-color: rgba(150, 150, 150, 0.2);
+}
+
+.gh-card-link:active {
+    background-color: rgba(150, 150, 150, 0.1);
+}
+
+.gh-navigation-link:active {
+    background-color: rgba(150, 150, 150, 0.18);
+}
+
+.gh-toc a.toc-link:active {
+    background-color: rgba(150, 150, 150, 0.18) !important;
+}
+
+.gh-btn:active,
+.kg-btn:active,
+.kg-header-card-button:active {
+    filter: brightness(0.88);
+    transition: filter 0.15s ease;
+}
+

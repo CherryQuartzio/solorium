@@ -1,0 +1,92 @@
+/* Vendored from @tryghost/shared-theme-assets@2.6.1 (Solo v1); edit in-tree — do not re-import from npm. */
+.gh-cta-gradient {
+    position: relative;
+    grid-column: full-start / full-end;
+    height: 160px;
+    margin-top: -16rem;
+    margin-bottom: 4rem;
+    content: "";
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), var(--color-white));
+}
+
+.gh-cta-gradient:first-child {
+    display: none;
+}
+
+.gh-cta {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+.gh-cta-title {
+    margin-bottom: 3.2rem;
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+}
+
+.gh-cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gh-cta-link {
+    margin-top: 0.8rem;
+    font-size: 1.4rem;
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.gh-cta-link:hover {
+    color: var(--color-darker-gray);
+}
+
+@media (max-width: 767px) {
+    .gh-cta-actions {
+        column-gap: 0.8rem;
+    }
+}
+
+
+/* --- Solorium customizations (folded from screen.css) --- */
+
+/* Custom CTA
+/* ---------------------------------------------------------- */
+
+.gh-cta {
+    position: relative;
+    z-index: 20;
+    background-color: transparent;
+    transform: translate3d(0, 0, 0);
+    text-align: left;
+}
+
+.gh-cta-title {
+    margin-bottom: 24px;
+    font-size: clamp(3rem, 0.71vw + 2.66rem, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-cta-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-cta-title {
+    font-family: var(--gh-font-heading, var(--font-mono));
+}
+
+.gh-cta .gh-btn {
+    height: 48px;
+    padding-right: 24px;
+    padding-left: 24px;
+    font-size: 1.8rem;
+    letter-spacing: -0.005em;
+}
+
+.gh-content .kg-cta-sponsor-label span:not(a span) {
+    color: var(--color-primary-text);
+}

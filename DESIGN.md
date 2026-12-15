@@ -11,7 +11,7 @@ Base root scaling in Solorium uses `html { font-size: 62.5%; }` (`1rem = 10px`),
   - **Site Title / Logo:** `Urbanist` (variable weights `100..900`)
   - **Serif option:** `Libre Baskerville` (`400`, `700`, `400 italic`)
   - **Code / Monospace:** `JetBrains Mono` (`400`, `700`, `800`, `400 italic`, `700 italic`)
-- **CSS font stacks** (`assets/css/screen.css`):
+- **CSS font stacks** (`assets/css/base/vars.css`):
   - `--font-sans: Manrope, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Urbanist`
   - `--font-serif: Libre Baskerville, Georgia, Times, serif`
   - `--font-mono: JetBrains Mono, Menlo, Consolas, Monaco, Liberation Mono, Lucida Console, monospace`
@@ -47,7 +47,7 @@ Solorium uses a 3-state theme mode (`system` → `light` → `dark`) stored in `
 
 ## 3. Layout, Grid & Spacing
 
-- **Container & Gutters** (`assets/css/screen.css`):
+- **Container & Gutters** (`assets/css/base/vars.css`, `assets/css/content/layout.css`):
   - `--container-width: 1440px`
   - `--gap: clamp(24px, 1.7032rem + 1.9355vw, 48px)`
   - `--header-spacing: clamp(4.8rem, 4rem + 2.5vw, 8rem)` (`48px–80px`)
