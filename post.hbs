@@ -18,9 +18,9 @@
                         <ul class="gh-author-image-list">
                             {{#foreach authors}}
                                 <li class="gh-author-image-item">
-                                    <a href="{{url}}" class="gh-author-image">
+                                    <a href="{{url}}" class="gh-author-image" aria-hidden="true" tabindex="-1">
                                         {{#if profile_image}}
-                                            <img src="{{img_url profile_image size="xs"}}" alt="{{name}}">
+                                            <img src="{{img_url profile_image size="xs"}}" alt="">
                                         {{else}}
                                             <div class="gh-author-icon">{{> icons/avatar}}</div>
                                         {{/if}}

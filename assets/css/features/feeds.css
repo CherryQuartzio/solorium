@@ -116,6 +116,14 @@
     margin-right: -5px;
 }
 
+.gh-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 16px;
+}
+
 /* Classic feed
 /* ---------------------------------------------------------- */
 
@@ -291,6 +299,11 @@
     color: #fff;
 }
 
+.has-parallax-feed .gh-card-tag {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
 .has-parallax-feed .gh-card-title {
     font-size: clamp(3.2rem, 2.4rem + 2.5vw, 6.4rem);
     line-height: 1.1;
@@ -305,5 +318,9 @@
 }
 
 .has-parallax-feed .gh-card-meta {
+    margin-top: 12px;
+}
+
+.has-parallax-feed .gh-card-tags {
     margin-top: 12px;
 }

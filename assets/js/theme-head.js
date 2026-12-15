@@ -62,6 +62,29 @@ function ensureDarkModeContrast(colorStr, bgColorStr) {
     return 'rgb(' + adjusted[0] + ', ' + adjusted[1] + ', ' + adjusted[2] + ')';
 }
 
+function parseCssRgb(color) {
+    if (!color) return null;
+    var hex = parseHexColor(color);
+    if (hex) return hex;
+    var match = color.trim().match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+    if (!match) return null;
+    return [parseInt(match[1], 10), parseInt(match[2], 10), parseInt(match[3], 10)];
+}
+
+function getAccessibleButtonTextColor(bgColorStr) {
+    var bgRgb = parseCssRgb(bgColorStr);
+    if (!bgRgb) return '#ffffff';
+    var whiteContrast = contrastRatio([255, 255, 255], bgRgb);
+    var darkInkContrast = contrastRatio([21, 23, 26], bgRgb);
+    if (darkInkContrast >= 4.5 && darkInkContrast > whiteContrast) {
+        return '#15171a';
+    }
+    if (whiteContrast >= 4.5) {
+        return '#ffffff';
+    }
+    return contrastRatio([0, 0, 0], bgRgb) > whiteContrast ? '#000000' : '#ffffff';
+}
+
 function syncThemeMeta(bgValue) {
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta && bgValue) {
@@ -102,26 +125,37 @@ if (_auto === 'true' || _manual === null) {
 
 setTextColorBasedOnBackground(); // Initial run to set text color based on initial background color
 
+function initAccentColorTokens() {
+    originalAccentColor = getComputedStyle(document.documentElement).getPropertyValue('--ghost-accent-color').trim();
+    var rgb = parseCssRgb(originalAccentColor);
+    if (rgb) {
+        var yiq = ((rgb[0] * 299) + (rgb[1] * 587) + (rgb[2] * 114)) / 1000;
+        originalAccentColorShade = (yiq >= 128) ? 'bright' : 'dim';
+    }
+    setAccentColorBasedOnTextColor();
+}
+
 function setAccentColorBasedOnTextColor() {
-    var allAtagsSelector = '.gh-content a:not(.toc-link):not(.kg-btn):not(.kg-cta-button):not(.kg-header-card-button):not(.gh-author-name-list > a):not(.kg-header-card-heading > a):not(.gh-article-tag):not(.gh-button-share):not(.gh-author-image):not(.gh-article-date)';
+    var allAtagsSelector = '.gh-content a:not(.toc-link):not(.kg-btn):not(.kg-cta-button):not(.kg-header-card-button):not(.gh-author-name-list > a):not(.kg-header-card-heading > a):not(.gh-article-tag):not(.gh-button-share):not(.gh-author-image):not(.gh-article-date):not(.kg-bookmark-container):not(.kg-file-card-container)';
     var allAtags = document.querySelectorAll(allAtagsSelector);
     var allBlockquotes = document.querySelectorAll('.gh-content blockquote');
     var allInlineCode = document.querySelectorAll(':not(pre) > code');
 
+    var activeAccent;
     if (textColor === 'dark' || originalAccentColorShade === 'bright') {
-        document.documentElement.style.setProperty('--accessible-accent-color', originalAccentColor);
-        if (allAtags.length > 0) allAtags.forEach(function(a) { a.style.color = originalAccentColor; });
-        if (allBlockquotes.length > 0) allBlockquotes.forEach(function(blockquote) { blockquote.style.borderColor = originalAccentColor; });
-        if (allInlineCode.length > 0) allInlineCode.forEach(function(code) { code.style.color = originalAccentColor; });
+        activeAccent = originalAccentColor;
     } else {
         var darkBg = getComputedStyle(document.documentElement).getPropertyValue('--dark-mode-background-color').trim();
-        var accessibleAccent = ensureDarkModeContrast(originalAccentColor, darkBg);
-        document.documentElement.style.setProperty('--accessible-accent-color', accessibleAccent);
-
-        if (allAtags.length > 0) allAtags.forEach(function(a) { a.style.color = accessibleAccent; });
-        if (allBlockquotes.length > 0) allBlockquotes.forEach(function(blockquote) { blockquote.style.borderColor = accessibleAccent; });
-        if (allInlineCode.length > 0) allInlineCode.forEach(function(code) { code.style.color = accessibleAccent; });
+        activeAccent = ensureDarkModeContrast(originalAccentColor, darkBg);
     }
+
+    var rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--accessible-accent-color', activeAccent);
+    rootStyle.setProperty('--accent-button-text', getAccessibleButtonTextColor(activeAccent));
+
+    if (allAtags.length > 0) allAtags.forEach(function(a) { a.style.color = activeAccent; });
+    if (allBlockquotes.length > 0) allBlockquotes.forEach(function(blockquote) { blockquote.style.borderColor = activeAccent; });
+    if (allInlineCode.length > 0) allInlineCode.forEach(function(code) { code.style.color = activeAccent; });
 }
 
 function getCurrentThemeMode() {

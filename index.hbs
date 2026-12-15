@@ -138,7 +138,7 @@
         </div>
         {{#match @custom.header_section_layout "=" "Large background"}}
             {{#match @custom.cover_chevron_visibility "!=" "Hidden"}}
-                <button class="cover-arrow{{#match @custom.cover_chevron_visibility "=" "Icon with label"}} has-label{{/match}}" id="dismiss-cover" type="button" aria-label="Scroll to posts">{{#match @custom.cover_chevron_visibility "=" "Icon with label"}}<span class="cover-arrow-label" aria-hidden="true">Posts</span>{{/match}}{{> "icons/caret-down"}}</button>
+                <button class="cover-arrow{{#match @custom.cover_chevron_visibility "=" "Icon with label"}} has-label{{/match}}" id="dismiss-cover" type="button" aria-label="{{#match @custom.cover_chevron_visibility "=" "Icon with label"}}Posts — scroll down{{else}}Scroll to posts{{/match}}">{{#match @custom.cover_chevron_visibility "=" "Icon with label"}}<span class="cover-arrow-label" aria-hidden="true">Posts</span>{{/match}}{{> "icons/caret-down"}}</button>
             {{/match}}
         {{/match}}
     </div>

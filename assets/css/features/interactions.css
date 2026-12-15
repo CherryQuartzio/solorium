@@ -69,46 +69,88 @@ main[id] {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Subtle gray click/tap overlay across both touch and mouse interactions. */
+/* Subtle gray click/tap overlay: `.is-pressed` for mouse (cleared reliably on
+   release, drag, or pointer exit by main.js) and `:active` on touch pointers. */
 a,
 button {
     transition: background-color 0.15s ease;
 }
 
-a:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):active,
-button:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):not(.ai-chat-send):not(.ai-chat-ctx-ring):active {
+a:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):not(.gh-button-share).is-pressed,
+button:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):not(.ai-chat-send):not(.ai-chat-ctx-ring).is-pressed {
     background-color: rgba(150, 150, 150, 0.18);
 }
 
 /* Exclude inline links within post/page body content */
-.gh-content p a:active,
-.gh-content li a:active,
-.gh-content blockquote a:active,
-.gh-content figcaption a:active {
+.gh-content p a.is-pressed,
+.gh-content li a.is-pressed,
+.gh-content blockquote a.is-pressed,
+.gh-content figcaption a.is-pressed {
     background-color: transparent;
 }
 
-.gh-icon-btn:active,
-.gh-burger:active {
+.gh-icon-btn.is-pressed,
+.gh-burger.is-pressed {
     background-color: rgba(150, 150, 150, 0.2);
 }
 
-.gh-card-link:active {
+.gh-card-link.is-pressed {
     background-color: rgba(150, 150, 150, 0.1);
 }
 
-.gh-navigation-link:active {
+.gh-navigation-link.is-pressed {
     background-color: rgba(150, 150, 150, 0.18);
 }
 
-.gh-toc a.toc-link:active {
+.gh-toc a.toc-link.is-pressed {
     background-color: rgba(150, 150, 150, 0.18) !important;
 }
 
-.gh-btn:active,
-.kg-btn:active,
-.kg-header-card-button:active {
+.gh-btn.is-pressed,
+.kg-btn.is-pressed,
+.kg-header-card-button.is-pressed,
+.gh-button-share.is-pressed {
     filter: brightness(0.88);
     transition: filter 0.15s ease;
+}
+
+@media (pointer: coarse) {
+    a:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):not(.gh-button-share):active,
+    button:not(.gh-btn):not(.kg-btn):not(.kg-header-card-button):not(.ai-chat-send):not(.ai-chat-ctx-ring):active {
+        background-color: rgba(150, 150, 150, 0.18);
+    }
+
+    /* Exclude inline links within post/page body content */
+    .gh-content p a:active,
+    .gh-content li a:active,
+    .gh-content blockquote a:active,
+    .gh-content figcaption a:active {
+        background-color: transparent;
+    }
+
+    .gh-icon-btn:active,
+    .gh-burger:active {
+        background-color: rgba(150, 150, 150, 0.2);
+    }
+
+    .gh-card-link:active {
+        background-color: rgba(150, 150, 150, 0.1);
+    }
+
+    .gh-navigation-link:active {
+        background-color: rgba(150, 150, 150, 0.18);
+    }
+
+    .gh-toc a.toc-link:active {
+        background-color: rgba(150, 150, 150, 0.18) !important;
+    }
+
+    .gh-btn:active,
+    .kg-btn:active,
+    .kg-header-card-button:active,
+    .gh-button-share:active {
+        filter: brightness(0.88);
+        transition: filter 0.15s ease;
+    }
 }
 

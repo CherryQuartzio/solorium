@@ -102,10 +102,10 @@ a.toc-link {
         position: absolute;
         top: 0;
         bottom: 0;
-        grid-column: 10 / span 3;
-        /* Place the TOC to the right of the content with gutter separation */
+        grid-column: 1 / span 3;
+        /* Place the TOC to the left of the content with gutter separation */
         width: 100%;
-        padding-left: var(--gap);
+        padding-right: var(--gap);
         box-sizing: border-box;
     }
 

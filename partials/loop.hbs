@@ -35,17 +35,6 @@
                 {{#if reading_time}}
                     <span class="gh-card-length">{{reading_time}}</span>
                 {{/if}}
-                {{#if tags}}
-                    {{#if @custom.show_all_post_tags}}
-                        {{#foreach tags}}
-                        <span class="gh-card-length">{{name}}</span>
-                        {{/foreach}}
-                    {{else}}
-                        {{#foreach tags limit="1"}}
-                        <span class="gh-card-length">{{name}}</span>
-                        {{/foreach}}
-                    {{/if}}
-                {{/if}}
                 {{#unless access}}
                 {{^has visibility="public"}}
                     <span class="gh-card-access">
@@ -62,6 +51,19 @@
                     {{comment_count class="gh-card-comments"}}
                 {{/if}}
             </footer>
+            {{#if tags}}
+                <div class="gh-card-tags">
+                    {{#if @custom.show_all_post_tags}}
+                        {{#foreach tags}}
+                        <span class="gh-card-tag">{{name}}</span>
+                        {{/foreach}}
+                    {{else}}
+                        {{#foreach tags limit="1"}}
+                        <span class="gh-card-tag">{{name}}</span>
+                        {{/foreach}}
+                    {{/if}}
+                </div>
+            {{/if}}
         </div>
 
     </a>

@@ -27,7 +27,8 @@
 }
 
 .gh-primary-btn {
-    background-color: var(--ghost-accent-color);
+    background-color: var(--accessible-accent-color, var(--ghost-accent-color));
+    color: var(--accent-button-text, var(--color-white));
 }
 
 .gh-outline-btn {
@@ -90,20 +91,26 @@
 .gh-content a.gh-button-share,
 .gh-button-share {
     letter-spacing: 0;
-    border: 1px solid var(--color-control-border);
-    border-radius: 99px;
+    border: 0;
+    border-radius: 0.6rem;
     padding: 6px 16px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--color-primary-text);
+    background-color: var(--accessible-accent-color, var(--ghost-accent-color));
+    color: var(--accent-button-text, var(--color-white));
     text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gh-button-share:hover {
+        opacity: 0.9;
+    }
 }
 
 .gh-button-share svg {
     width: 20px;
     height: 20px;
-    stroke: "white";
 }
 
 @media (max-width: 767px) {
@@ -170,8 +177,10 @@
     transition: background-color 0.15s ease !important;
 }
 
-.tag-hash-nav-page .gh-content .kg-button-card .kg-btn:active {
-    background-color: rgba(150, 150, 150, 0.18) !important;
+@media (pointer: coarse) {
+    .tag-hash-nav-page .gh-content .kg-button-card .kg-btn:active {
+        background-color: rgba(150, 150, 150, 0.18) !important;
+    }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -179,7 +188,7 @@
         background-color: rgba(150, 150, 150, 0.18) !important;
     }
 
-    .tag-hash-nav-page .gh-content .kg-button-card .kg-btn:active {
+    .tag-hash-nav-page .gh-content .kg-button-card .kg-btn.is-pressed {
         background-color: rgba(150, 150, 150, 0.28) !important;
     }
 }

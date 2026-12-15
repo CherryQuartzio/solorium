@@ -339,3 +339,43 @@ function initParallax() {
         }
     }, true); // useCapture=true so we run BEFORE Ghost's own listener
 })();
+
+// Track mouse/pen press state via `.is-pressed` on non-coarse pointers so
+// mouse holds and drag-and-release never leave native CSS `:active` overlays stuck.
+(function () {
+    var pressedEl = null;
+    var activeSelector = 'a, button, .kg-bookmark-container, .kg-file-card-container';
+
+    function clearPressed() {
+        if (!pressedEl) return;
+        pressedEl.classList.remove('is-pressed');
+        pressedEl = null;
+    }
+
+    document.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch' || e.button !== 0) return;
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+        var target = e.target && e.target.closest ? e.target.closest(activeSelector) : null;
+        if (target === pressedEl) return;
+        clearPressed();
+        if (!target) return;
+        pressedEl = target;
+        pressedEl.classList.add('is-pressed');
+    }, true);
+
+    document.addEventListener('pointermove', function (e) {
+        if (!pressedEl || e.pointerType === 'touch') return;
+        var inside = e.target instanceof Node && pressedEl.contains(e.target);
+        if ((e.buttons & 1) === 0 || !inside) {
+            clearPressed();
+        }
+    }, true);
+
+    ['pointerup', 'pointercancel', 'mouseup', 'dragstart', 'dragend', 'contextmenu', 'scroll'].forEach(function (evt) {
+        window.addEventListener(evt, clearPressed, true);
+    });
+
+    ['blur', 'visibilitychange', 'pagehide', 'pageshow'].forEach(function (evt) {
+        window.addEventListener(evt, clearPressed, false);
+    });
+})();

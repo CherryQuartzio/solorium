@@ -51,7 +51,7 @@ body.page-template .no-image .gh-article-header :is(.gh-article-title, .gh-artic
 }
 
 @media (min-width: 992px) {
-    body:not(.no-toc) .gh-canvas>.kg-width-wide {
+    .gh-content:has(> .gh-article-meta)>.kg-width-wide {
         grid-column: 4 / span 6;
     }
 }

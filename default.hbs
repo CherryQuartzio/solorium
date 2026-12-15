@@ -52,22 +52,17 @@
     <script>
         // Initialize theme and event listeners after DOM is ready
         document.addEventListener("DOMContentLoaded", function () {
-            // Initial run to load dark mode preference
-            originalAccentColor = getComputedStyle(document.documentElement).getPropertyValue('--ghost-accent-color');
-
-            // determine the shade of the current accent color for contrast adjustment in theme switching
-            var accentColor = originalAccentColor.trim().slice(1);
-            var r = parseInt(accentColor.substr(0, 2), 16);
-            var g = parseInt(accentColor.substr(2, 2), 16);
-            var b = parseInt(accentColor.substr(4, 2), 16);
-            var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
-            originalAccentColorShade = (yiq >= 128) ? 'bright' : 'dim';
-
+            if (!originalAccentColor) {
+                initAccentColorTokens();
+            }
             initColorTheme();
         });
     </script>
     
     {{ghost_head}}
+    <script>
+        initAccentColorTokens();
+    </script>
 </head>
 
 <body class="{{body_class}}{{{block "body_class"}}} is-head-{{#match @custom.navigation_layout "Logo on the left"}}left-logo{{else match @custom.navigation_layout "Logo in the middle"}}middle-logo{{else}}stacked{{/match}}{{#match @custom.typography "Elegant serif"}} has-serif-font{{/match}}{{#match @custom.typography "Consistent mono"}} has-mono-font{{/match}}{{#match @custom.post_feed_layout "Classic"}} has-classic-feed{{/match}}{{#match @custom.post_feed_layout "Typographic"}} has-typographic-feed{{/match}}{{#match @custom.post_feed_layout "Parallax"}} has-parallax-feed{{/match}}{{#if @custom.push_footer_out_of_view}} push-footer{{/if}}">

@@ -155,6 +155,12 @@ blockquote.kg-blockquote-alt {
     }
 }
 
+.gh-content a.kg-btn-accent,
+.kg-card.kg-button-card .kg-btn.kg-btn-accent {
+    background-color: var(--accessible-accent-color, var(--ghost-accent-color));
+    color: var(--accent-button-text, var(--color-white));
+}
+
 /* --- Solorium card/header-card customizations --- */
 
 /* Overhaul for kg-header-card to fix Ghost's default grids, padding, and min-heights */
@@ -481,7 +487,13 @@ button {
    unconditional here would stick the border on the highlight color after
    the finger lifts. :active clears correctly on every device, so it stays
    unconditional. */
-.gh-content .kg-file-card a.kg-file-card-container:active {
+@media (pointer: coarse) {
+    .gh-content .kg-file-card a.kg-file-card-container:active {
+        border-color: rgba(150, 150, 150, 0.18) !important;
+    }
+}
+
+.gh-content .kg-file-card a.kg-file-card-container.is-pressed {
     border-color: rgba(150, 150, 150, 0.18) !important;
 }
 
@@ -521,14 +533,17 @@ button {
 .gh-content .kg-file-card a.kg-file-card-container {
     transition: background-color 0.1s ease, border-color 0.1s ease !important;
 }
-.gh-content .kg-bookmark-container:active,
-.gh-content .kg-bookmark-container:active .kg-bookmark-content,
-.gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail,
-.gh-content .kg-file-card-container:active {
-    background-color: rgba(150, 150, 150, 0.18) !important;
-}
-.gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail::after {
-    background-color: rgba(150, 150, 150, 0.18) !important;
+
+@media (pointer: coarse) {
+    .gh-content .kg-bookmark-container:active,
+    .gh-content .kg-bookmark-container:active .kg-bookmark-content,
+    .gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail,
+    .gh-content .kg-file-card-container:active {
+        background-color: rgba(150, 150, 150, 0.18) !important;
+    }
+    .gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail::after {
+        background-color: rgba(150, 150, 150, 0.18) !important;
+    }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -536,7 +551,7 @@ button {
        instant; the file card inherits Ghost's `transition: all .35s` on the
        container and `transition: opacity .35s` on the icon tint, giving it
        an unwanted fade-in on mouse hover. Kill both so hover is instant here
-       too, matching the rest of the theme — the fade stays on :active. */
+       too, matching the rest of the theme — the fade stays on press. */
     .gh-content .kg-file-card a.kg-file-card-container,
     .gh-content .kg-file-card-container .kg-file-card-icon:before {
         transition: none !important;
@@ -547,21 +562,19 @@ button {
     .gh-content .kg-bookmark-container:hover,
     .gh-content .kg-bookmark-container:hover .kg-bookmark-content,
     .gh-content .kg-bookmark-container:hover .kg-bookmark-thumbnail,
-    .gh-content .kg-file-card-container:hover,
-    .gh-button-share:hover {
+    .gh-content .kg-file-card-container:hover {
         background-color: rgba(150, 150, 150, 0.18) !important;
     }
     .gh-content .kg-bookmark-container:hover .kg-bookmark-thumbnail::after {
         background-color: rgba(150, 150, 150, 0.18) !important;
     }
-    .gh-content .kg-bookmark-container:active,
-    .gh-content .kg-bookmark-container:active .kg-bookmark-content,
-    .gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail,
-    .gh-content .kg-file-card-container:active,
-    .gh-button-share:active {
+    .gh-content .kg-bookmark-container.is-pressed,
+    .gh-content .kg-bookmark-container.is-pressed .kg-bookmark-content,
+    .gh-content .kg-bookmark-container.is-pressed .kg-bookmark-thumbnail,
+    .gh-content .kg-file-card-container.is-pressed {
         background-color: rgba(150, 150, 150, 0.28) !important;
     }
-    .gh-content .kg-bookmark-container:active .kg-bookmark-thumbnail::after {
+    .gh-content .kg-bookmark-container.is-pressed .kg-bookmark-thumbnail::after {
         background-color: rgba(150, 150, 150, 0.28) !important;
     }
 }

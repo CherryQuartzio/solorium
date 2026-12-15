@@ -226,8 +226,8 @@ html:has(body.ai-chat-page) {
 
 .ai-chat-page .ai-chat-bubble.is-user {
     align-self: flex-end;
-    background-color: var(--ghost-accent-color);
-    color: #fff;
+    background-color: var(--accessible-accent-color, var(--ghost-accent-color));
+    color: var(--accent-button-text, #fff);
     border-bottom-right-radius: 0.4rem;
     /* User text is raw (not rendered markdown), keep literal whitespace. */
     white-space: pre-wrap;
@@ -732,8 +732,8 @@ html.dark-mode .ai-chat-page .ai-chat-ctx-ring::after {
     /* Rounded square, concentric with the textbox's inner corner
        (1.6rem outer radius − 0.6rem padding ≈ 1rem). */
     border-radius: 1rem;
-    background-color: var(--ghost-accent-color);
-    color: #fff;
+    background-color: var(--accessible-accent-color, var(--ghost-accent-color));
+    color: var(--accent-button-text, #fff);
     display: flex;
     align-items: center;
     justify-content: center;

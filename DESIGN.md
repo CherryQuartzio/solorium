@@ -40,7 +40,7 @@ Solorium uses a 3-state theme mode (`system` → `light` → `dark`) stored in `
   - Dark mode (`has-light-text`): primary text `#ffffff`, secondary text `rgba(255, 255, 255, 0.64)`, hairline border `rgba(255, 255, 255, 0.2)`, control border `rgba(255, 255, 255, 0.45)`, utility gray `rgba(151, 163, 175, 0.14)`.
 - **Adaptive Accent Color (`theme-head.js`):**
   - Contrast checked against the active background using YIQ brightness (`>= 128` dark text vs `< 128` light text).
-  - On dark backgrounds with a dim Ghost accent color (`--ghost-accent-color`), `ensureDarkModeContrast()` preserves a `+60` per-channel RGB lift when contrast already meets `>= 4.5:1` against the dark background (or interpolates toward white until `>= 4.5:1`), sets `--accessible-accent-color` on `<html>`, and styles inline prose `.gh-content a` links (explicitly excluding UI links like `.toc-link`, `.gh-article-tag`, `.gh-button-share`, `.gh-author-name-list > a`, `.gh-author-image`, `.gh-article-date`, `.kg-btn`, `.kg-cta-button`, `.kg-header-card-button`), `blockquote` borders, and inline `:not(pre) > code`.
+  - On dark backgrounds with a dim Ghost accent color (`--ghost-accent-color`), `ensureDarkModeContrast()` preserves a `+60` per-channel RGB lift when contrast already meets `>= 4.5:1` against the dark background (or interpolates toward white until `>= 4.5:1`), sets `--accessible-accent-color` and `--accent-button-text` (`#ffffff`, `#15171a`, or `#000000`, guaranteeing `>= 4.5:1` contrast) on `<html>`, and styles accent buttons (`.gh-button-share`, `.gh-primary-btn`, `.kg-btn-accent`, `.ai-chat-send`, `.ai-chat-bubble.is-user`), inline prose `.gh-content a` links (excluding UI links like `.toc-link`, `.gh-article-tag`, `.gh-button-share`, `.gh-author-name-list > a`, `.gh-author-image`, `.gh-article-date`, `.kg-btn`, `.kg-cta-button`, `.kg-header-card-button`), `blockquote` borders, and inline `:not(pre) > code`.
 - **Elevated Surfaces (Dropdowns, Modals, Cards, Sodo-Search):**
   - Light surface: `#ffffff`
   - Dark surface: `#242424` (dropdowns / AI chat surfaces) or shifted surface (`+60` per channel in `assets/js/iframe-theme.js` / dark modal `#141414`), paired with `box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15)` (light) / `0 4px 16px rgba(0, 0, 0, 0.4)` (dark).
@@ -53,7 +53,7 @@ Solorium uses a 3-state theme mode (`system` → `light` → `dark`) stored in `
   - `--header-spacing: clamp(4.8rem, 4rem + 2.5vw, 8rem)` (`48px–80px`)
 - **12-Column Canvas Grid (`.gh-canvas`):**
   - `grid-template-columns: repeat(12, minmax(0, 1fr))`
-  - Desktop (`>= 992px`): content spans center `4 / span 6`; wide blocks span `4 / span 9` (constrained to `4 / span 6` when TOC is active via `body:not(.no-toc)` so wide embeds do not overlap the right sidebar); full-bleed blocks span `1 / span 12`.
+  - Desktop (`>= 992px`): content spans center `4 / span 6`; wide blocks span `4 / span 9` (constrained to `4 / span 6` inside posts with `.gh-article-meta` via `.gh-content:has(> .gh-article-meta) > .kg-width-wide` so wide embeds do not overlap the right sidebar); full-bleed blocks span `1 / span 12`.
   - Tablet (`<= 991px`): content `3 / span 8`, wide `3 / span 10`.
   - Mobile (`<= 767px`): content `2 / span 10`, wide `1 / span 12`.
   - Small mobile (`<= 480px`): content `1 / span 12`.
@@ -63,12 +63,12 @@ Solorium uses a 3-state theme mode (`system` → `light` → `dark`) stored in `
   - When a page disables title and excerpt (`@page.show_title_and_feature_image` false), `page.hbs` renders `<h1 class="sr-only">{{title}}</h1>` to preserve landmark/heading hierarchy (`<h1>` → `<h2>`) outside `.gh-content`, and `margin-top` on `.gh-content` and its first non-full-bleed child is zeroed so `.page`'s `--header-spacing` is not doubled above the first `<h2>`.
 - **Post Article Meta (`post.hbs`):**
   - Placed as the first child inside `<section class="gh-content gh-canvas">` (below `<header class="gh-article-header gh-canvas">` and any cover image):
-    - **Desktop (`>= 992px`):** Non-sticky left sidebar (`grid-column: 1 / span 3; position: absolute; top: 0; padding-right: var(--gap)`), stacking `.gh-article-meta-author`, `.gh-article-tags`, and `.gh-button-share` vertically with `gap: 24px` (with `.gh-content:has(> .gh-article-meta) { min-height: 24rem; }`).
+    - **Desktop (`>= 992px`):** Non-sticky right sidebar (`grid-column: 10 / span 3; position: absolute; top: 0; padding-left: var(--gap)`), stacking `.gh-article-meta-author`, `.gh-article-tags`, and `.gh-button-share` vertically with `gap: 24px` (with `.gh-content:has(> .gh-article-meta) { min-height: 24rem; }`).
     - **Smaller viewports (`<= 991px`):** Flows inline before the first post body block (`gap: 18px 16px`), placing `.gh-article-meta-author` (`order: 1`) and `.gh-button-share` (`order: 2`) on the first row and wrapping `.gh-article-tags` onto a new row (`order: 3; flex-basis: 100%`).
   - **Author & Meta Controls:**
     - Avatar (`.gh-article-meta .gh-author-image`): `52px × 52px`, `1px solid var(--color-border)`, circular; `.gh-article-meta-wrapper` uses `display: flex; flex-direction: column; justify-content: center; flex: 1 1 11rem; min-width: 0` with `0` extra top/bottom offset so name and date stay vertically centered beside the avatar.
-    - Category chips (`.gh-article-tag`): pill badges (`min-height: 2.6rem`, `padding: 0.25rem 1rem`, `border-radius: 99px`, `background-color: var(--color-utility-gray)`, `1px solid var(--color-border)`), neutral text (`var(--color-secondary-text)`, `var(--color-primary-text)` on hover), no underline.
-    - Share button (`.gh-button-share`): rounded outline (`border-radius: 0.6rem !important`, `1px solid var(--color-control-border)`, `padding: 6px 16px`, `gap: 8px`), neutral text (`var(--color-primary-text)`), no underline.
+    - Category pills (`.gh-article-tag`, `.gh-card-tag`): outlined pills (`min-height: 3.1rem`, `padding: 5px 14px`, `border-radius: 99px`, transparent rest background, `1px solid var(--color-control-border)`), `font-size: 1.4rem`, `font-weight: 600`, neutral primary text (`var(--color-primary-text)`), no underline (`0.18` hover / `0.28` active gray overlay on post `.gh-article-tag` links; rendered below `.gh-card-meta` in `partials/loop.hbs` with `margin-top: 16px` matching `.gh-card-meta`/excerpt line rhythm, or `12px` in Parallax feed with white border/text).
+    - Share button (`.gh-button-share`): filled accent CTA (`background-color: var(--accessible-accent-color, var(--ghost-accent-color))`, `color: var(--accent-button-text, var(--color-white))`, `border: 0`, `border-radius: 0.6rem !important`, `padding: 6px 16px`, `gap: 8px`), no outline, no underline (`opacity: 0.9` on mouse hover, `filter: brightness(0.88)` on press).
 
 ## 4. Header, Cover Dismiss & Navigation
 
@@ -93,9 +93,9 @@ Solorium uses a 3-state theme mode (`system` → `light` → `dark`) stored in `
 - **Native Tap Highlight & Sticky Hover Prevention:**
   - `* { -webkit-tap-highlight-color: transparent; }`
   - Hover dims/overlays are gated to true mouse pointers (`@media (hover: hover) and (pointer: fine)`), and shared-theme `:hover` opacity/color rules are explicitly reset under `@media (hover: none), (pointer: coarse)`.
-- **Unified Click & Tap Feedback (`:active`):**
-  - Interactive links and buttons share a subtle gray overlay (`rgba(150, 150, 150, 0.18)` with `transition: background-color 0.15s ease`; `0.2` on `.gh-icon-btn`/`.gh-burger`; `0.1` on `.gh-card-link`) across both touch and mouse clicks. Inline prose links (`p`, `li`, `blockquote`, `figcaption`) remain transparent on `:active`.
-  - Bookmark/file cards, share button, and tag chips add `0.18` hover / `0.28` active fills on `@media (hover: hover) and (pointer: fine)` and `0.18` active fill on touch.
+- **Unified Click & Tap Feedback (`.is-pressed` & `:active`):**
+  - Interactive links and buttons share a subtle gray overlay (`rgba(150, 150, 150, 0.18)` with `transition: background-color 0.15s ease`; `0.2` on `.gh-icon-btn`/`.gh-burger`; `0.1` on `.gh-card-link`): native `:active` is scoped to `@media (pointer: coarse)` for touch taps, while desktop mouse/pen presses are tracked via `.is-pressed` in `assets/js/main.js` (cleared immediately on `pointerup`, `mouseup`, `dragstart`, `dragend`, `contextmenu`, `scroll`, pointer exit, and window `blur`) so mouse holds and drag-and-release never leave a sticky overlay. Inline prose links (`p`, `li`, `blockquote`, `figcaption`) remain transparent on press.
+  - Bookmark/file cards and tag chips add `0.18` hover / `0.28` `.is-pressed` fills on `@media (hover: hover) and (pointer: fine)` and `0.18` `:active` fill on touch; filled buttons (`.gh-btn`, `.kg-btn`, `.gh-button-share`) use `opacity` hover and `filter: brightness(0.88)` on `.is-pressed` / touch `:active`.
 - **Focus Discipline:**
   - `:focus:not(:focus-visible) { outline: none; }`; keyboard focus receives `2px solid var(--color-primary-text)` (`outline-offset: 2px`, `#fff` on dark cover backgrounds).
   - On the Ask AI page (`page-ask.hbs`), `.ai-chat-input-wrap.is-keyboard-focus:focus-within` shows the keyboard focus ring only for keyboard navigation (mouse clicks suppress the outer focus outline while keeping `border-color: var(--color-primary-text)`).
@@ -103,7 +103,7 @@ Solorium uses a 3-state theme mode (`system` → `light` → `dark`) stored in `
 ## 6. Table of Contents (`.gh-toc`, `tocbot`)
 
 - **Desktop (`>= 992px`):**
-  - Positioned in the **right** sidebar column (`grid-column: 10 / span 3; padding-left: var(--gap)`) as a sticky container (`.gh-toc-sticky`, `position: sticky; top: 2em; max-height: calc(100vh - 4rem); overflow-y: auto; overflow-x: hidden;`).
+  - Positioned in the **left** sidebar column (`grid-column: 1 / span 3; padding-right: var(--gap)`) as a sticky container (`.gh-toc-sticky`, `position: sticky; top: 2em; max-height: calc(100vh - 4rem); overflow-y: auto; overflow-x: hidden;`).
 - **Structure & Styling:**
   - Landmark heading is a real `<h2 class="gh-toc-heading">On this page</h2>` (excluded from `tocbot` via `ignoreSelector: '.gh-toc-heading'`) styled at `var(--content-font-size)`, bold, `line-height: 1.7`, `margin: 0 0 16px`.
   - Links (`16px`, `line-height: 1.4`, `color: var(--color-secondary-text)`, `padding: 0.18em 0.4em; margin: 0 -0.4em; border-radius: 0.4rem`) use `display: inline-block; max-width: calc(100% + 0.8em); overflow-wrap: anywhere` so active/hover gray backgrounds fit the title text rather than stretching full sidebar width.
@@ -112,7 +112,7 @@ Solorium uses a 3-state theme mode (`system` → `light` → `dark`) stored in `
 
 ## 7. Border Radii & Components
 
-- Buttons (`.gh-btn`, `.kg-btn`, `.kg-header-card-button`, `.gh-button-share`, `.cover-arrow`): `0.6rem` (`6px`; nav page buttons `0.8rem`; AI chat send `1rem`; `.gh-icon-btn` `0.8rem`; `.gh-navigation-link` `0.8rem`; category tags `.gh-article-tag` `99px` pill).
+- Buttons (`.gh-btn`, `.kg-btn`, `.kg-header-card-button`, `.gh-button-share`, `.cover-arrow`): `0.6rem` (`6px`; nav page buttons `0.8rem`; AI chat send `1rem`; `.gh-icon-btn` `0.8rem`; `.gh-navigation-link` `0.8rem`; category tags `.gh-article-tag` / `.gh-card-tag` `99px` pills).
 - Dropdown menus, cards, callouts, bookmarks, file cards, post images: `0.8rem` (`8px`).
 - Footer (`.gh-foot`): `padding: 3rem 0`, centered column layout on mobile (`<= 767px`), single-row space-between on desktop.
 - Sodo Search (`assets/js/iframe-theme.js` + `assets/js/search.js`): triggered by `[data-ghost-search]` or `Cmd/Ctrl+K`, dynamically styled via injected stylesheet in `#sodo-search-root` iframe using the active theme surface color and `var(--font-sans)`.
